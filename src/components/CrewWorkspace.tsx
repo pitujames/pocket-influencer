@@ -1,0 +1,24 @@
+"use client";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { alignCrewAction } from "@/app/actions/crew";
+import type { MasterPlan } from "@/domain/contracts";
+import { PLATFORM_LABEL } from "@/domain/platforms";
+import Link from "next/link";
+export function CrewWorkspace({projectId,artifactId,plan,view="plan",assistantMode=false}:{projectId:string;artifactId?:string|null;plan:MasterPlan;view?:"plan"|"edit"|"publish";assistantMode?:boolean}){
+  const router=useRouter();const [pending,startTransition]=useTransition();const [message,setMessage]=useState("");const crew=plan.crew;
+  function align(){if(pending||assistantMode)return;setMessage("");startTransition(async()=>{try{const result=await alignCrewAction({projectId,artifactId});if(!result.ok)setMessage(result.error??"Please retry.");else router.refresh();}catch{setMessage("The team request was interrupted. Refresh and retry.");}});}
+  if(!crew)return <section className="surface crew-workspace"><span className="eyebrow">Your creator team</span><h2>Bring your specialists into this plan</h2><p>Get a growth experiment, shot-by-shot direction, editing decisions and a release plan using your saved story.</p>{assistantMode?<><p className="muted">In assistant mode, complete this brief inside your own assistant and save it as part of the full unapproved plan. No website API request will run.</p><Link className="btn" href={`/settings/assistant?task=plan&project=${projectId}#assistant-task`}>Plan with Companion</Link></>:artifactId?<button className="btn primary" disabled={pending} onClick={align}>{pending?"Your team is aligning…":"Build my team brief"}</button>:<a className="btn" href={`/plan?project=${projectId}`}>Open Plan to build your team brief</a>}{message&&<p role="status">{message}</p>}</section>;
+  return <section className="surface crew-workspace" aria-label="Your creator team">
+    <header><span className="eyebrow">Your manager · next move</span><h2>{view==="edit"?"Make every moment earn its place":view==="publish"?"Give each version a purpose":crew.strategy.growthFocus}</h2><p>{crew.manager.nextMove}</p></header>
+    {view==="plan"&&<>
+      <div className="crew-promise"><strong>{crew.strategy.audiencePromise}</strong><p>{crew.strategy.whyWatch}</p></div>
+      <details><summary>Your growth experiment & thumbnail</summary><p>{crew.strategy.experiment.hypothesis}</p><p><b>Try:</b> {crew.strategy.experiment.change}</p><p><b>Measure:</b> {crew.strategy.experiment.measure}</p><p>{crew.strategy.experiment.comparison}</p><h3>Thumbnail to capture</h3><p>{crew.strategy.thumbnail.frame}</p>{crew.strategy.thumbnail.text&&<blockquote>{crew.strategy.thumbnail.text}</blockquote>}<p>{crew.strategy.thumbnail.curiosity}</p><small>{crew.learnedFrom.length?`Informed by ${crew.learnedFrom.length} previous project reviews.`:"First experiment · no performance history assumed."}</small></details>
+      <details><summary>Your team's checkpoints</summary><ol>{crew.manager.checkpoints.map((item,index)=><li key={index}><strong>{item.owner} · {item.action}</strong><p>{item.doneWhen}</p></li>)}</ol></details>
+      <details><summary>Director's shoot brief</summary><ul>{crew.director.beforeShoot.map(item=><li key={item}>{item}</li>)}</ul>{crew.director.beats.map(item=><article className="crew-beat" key={item.beat}><small>{plan.script[item.beat]?.time}</small><h3>{item.action}</h3><p>{item.camera}</p><p>{item.audio}</p></article>)}<p><b>Backup:</b> {crew.director.backup}</p></details>
+    </>}
+    {view!=="publish"&&<details open={view==="edit"}><summary>Editor's cut-by-cut guide</summary>{crew.editor.beats.map(item=><article className="crew-beat" key={item.beat}><small>{plan.script[item.beat]?.time} · Beat {item.beat+1}</small><p><b>Keep:</b> {item.keep}</p><p><b>Cut:</b> {item.cut}</p><p><b>Sound:</b> {item.sound}</p>{item.screenText&&<p><b>On screen:</b> {item.screenText}</p>}<p className="crew-risk">{item.attentionRisk}</p></article>)}<h3>Before exporting</h3><ul>{crew.editor.finalChecks.map(item=><li key={item}>{item}</li>)}</ul></details>}
+    <details open={view==="publish"}><summary>Video, Reel, Story & release sequence</summary><p className="muted">Recommended sequence. Confirm publishing in each destination; supporting cuts and Stories need their own export.</p><div className="crew-release-grid">{crew.manager.distribution.map((item,index)=><article className="crew-beat" key={index}><small>{PLATFORM_LABEL[item.platform]} · {item.format}</small><h3>{item.purpose}</h3><p>{item.cut}</p><p><b>When:</b> {item.when}</p><small>{item.timingBasis==="audience_data"?"Audience data":"Timing experiment"}{item.platform==="snapchat"?" · Manual posting":""}</small></article>)}</div></details>
+    <details><summary>After publishing</summary><ul>{crew.manager.afterPublish.map(item=><li key={item}>{item}</li>)}</ul></details>
+  </section>;
+}

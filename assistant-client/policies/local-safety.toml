@@ -1,0 +1,20 @@
+# Personal CreatorCrew workflow only. Unknown/built-in tools are hidden.
+# Permissions are intentionally narrower than a general coding assistant.
+[[rule]]
+toolName = "*"
+decision = "deny"
+priority = 100
+
+[[rule]]
+mcpName = "creatorcrew"
+toolName = ["creatorcrew_connection_help", "creatorcrew_status", "creatorcrew_context", "creatorcrew_contract"]
+decision = "allow"
+priority = 200
+
+# Private writes still require confirmation by default. A bounded acceptance
+# run can supply an additional, exact-request policy; never enable YOLO.
+[[rule]]
+mcpName = "creatorcrew"
+toolName = ["creatorcrew_save_idea", "creatorcrew_save_plan", "creatorcrew_save_reply_draft"]
+decision = "ask_user"
+priority = 200

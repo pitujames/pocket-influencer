@@ -1,0 +1,2 @@
+import "./pro-work-in-progress.css";
+export function ProWorkInProgress(){return <aside className="creator-pro-wip" role="status"><strong>Meta AI &amp; Gemini · Work in progress</strong><p>The Companion connection is being reworked. Launch and setup are paused. Your saved answers stay available.</p><p>My API is a separate option. It runs only when you choose it and approve a request; provider quota or charges may apply.</p></aside>;}

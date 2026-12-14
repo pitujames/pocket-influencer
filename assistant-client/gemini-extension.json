@@ -1,0 +1,12 @@
+{
+  "name": "creatorcrew",
+  "version": "0.1.0",
+  "description": "Your creator workflow, using your own assistant. Read your channel and save private drafts without a second model API.",
+  "mcpServers": {
+    "creatorcrew": {
+      "command": "node",
+      "args": ["${extensionPath}/bridge.mjs"]
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

@@ -1,0 +1,210 @@
+{
+  "attempt": 3,
+  "brief": {
+    "facts": [
+      {
+        "fact": "It is day 2 of the white colour series.",
+        "sourceQuote": "Day2 WHITE colour series."
+      },
+      {
+        "fact": "The food items are fish pan-fried noodles and fried ice cream.",
+        "sourceQuote": "Fish pan-fried noodles aur fried ice cream."
+      },
+      {
+        "fact": "The deal is that whoever likes the fried ice cream more will pay the bill for the noodles.",
+        "sourceQuote": "Deal: jisko fried ice cream zyada pasand aayi, noodles ka bill woh bharega."
+      }
+    ],
+    "unknowns": [
+      "Winner name",
+      "Exact price",
+      "Who actually pays the bill in the end",
+      "Location details"
+    ],
+    "audienceLanguage": "Hinglish",
+    "angles": [
+      {
+        "angle": "Fried ice cream pasand aane par noodles ka bill kaun bharega?",
+        "tension": "Deciding who pays based on who loves the dessert more.",
+        "reason": "It highlights the specific unique deal of the episode instantly."
+      },
+      {
+        "angle": "White colour series ke day 2 par kya khaas milega?",
+        "tension": "Curiosity about what the white colour theme brings today.",
+        "reason": "It builds excitement around the ongoing colour series theme."
+      },
+      {
+        "angle": "Fish pan-fried noodles aur fried ice cream ke is deal mein kya hoga?",
+        "tension": "Anticipation of how the food choice affects the payment.",
+        "reason": "It connects the specific dishes directly to the unique challenge rule."
+      }
+    ],
+    "selectedAngle": 0,
+    "platformDirections": [
+      {
+        "platform": "youtube",
+        "direction": "White colour series day 2 par fish pan-fried noodles aur fried ice cream ka mazedaar deal."
+      },
+      {
+        "platform": "instagram",
+        "direction": "Fried ice cream kisko zyada pasand aayegi? Comment karke batao."
+      },
+      {
+        "platform": "facebook",
+        "direction": "Day 2 white colour series mein chal raha hai fish pan-fried noodles aur fried ice cream ka yeh naya deal."
+      },
+      {
+        "platform": "threads",
+        "direction": "Kisko lagta hai fried ice cream jeetegi aur noodles ka bill bharegi?"
+      },
+      {
+        "platform": "pinterest",
+        "direction": "White colour series day 2 food challenge featuring fish pan-fried noodles and fried ice cream."
+      },
+      {
+        "platform": "snapchat",
+        "direction": "Fried ice cream pasand aayi toh noodles ka bill tera!"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "platform": "youtube",
+      "title": "Fried ice cream pasand aane par noodles ka bill kaun bharega?",
+      "hook": "Aaj day 2 white colour series mein try kar rahe hain fish pan-fried noodles aur fried ice cream.",
+      "caption": "White colour series ke day 2 par aaj menu mein hai fish pan-fried noodles aur mazedaar fried ice cream. Deal bilkul simple hai: jisko fried ice cream zyada pasand aayegi, wahi noodles ka bill bharega! Dekhte hain kiska taste jeetta hai aur kaun fastega bill mein.",
+      "description": "White colour series day 2 mein aaj humne try kiya fish pan-fried noodles aur fried ice cream. Is episode ka deal yeh hai ki jisko fried ice cream zyada pasand aayegi, noodles ka bill wahi bharega. Video mein dekho hamara yeh alag mazedaar safar aur food ke saath ye naya twist.",
+      "keywords": [
+        "white colour series",
+        "fish pan fried noodles",
+        "fried ice cream",
+        "food challenge",
+        "hinglish food vlogs",
+        "day 2 challenge"
+      ],
+      "hashtags": [
+        "WhiteColourSeries",
+        "FriedIceCream",
+        "FoodChallenge",
+        "NoodlesBill"
+      ],
+      "cta": "Comments mein batao tumhe kya lagta hai kisko fried ice cream zyada pasand aayegi?",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "instagram",
+      "title": "Fried ice cream ka ye deal kisko padega bhaari?",
+      "hook": "Jisko fried ice cream zyada pasand aayegi, noodles ka bill wahi bharega!",
+      "caption": "White colour series day 2 par aaj khaas maamla hai fish pan-fried noodles aur fried ice cream ka. Deal yeh hai ki jisko fried ice cream zyada pasand aayegi, wahi noodles ka bill bharega! Tumhe kya lagta hai kaun bharega bill aaj?",
+      "description": "White colour series day 2 par fish pan-fried noodles aur fried ice cream ka mazedaar deal jisme ice cream pasand karne wale ko bharna hoga noodles ka bill.",
+      "keywords": [
+        "white colour series",
+        "fish noodles",
+        "fried ice cream",
+        "instagram food reels"
+      ],
+      "hashtags": [
+        "WhiteSeries",
+        "FriedIceCream",
+        "FoodDeal"
+      ],
+      "cta": "Apna guess jaldi se comment section mein batao!",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "facebook",
+      "title": "Fried ice cream pasand aane par noodles ka bill kaun bharega?",
+      "hook": "Aaj ke white colour series mein dekho kya mast khana aaya hai.",
+      "caption": "White colour series ka day 2 shuru ho chuka hai aur aaj table par hain fish pan-fried noodles aur fried ice cream. Lekin asli mazaa hai iske deal mein: jisko fried ice cream zyada pasand aayegi, noodles ka bill wahi bharega! Apne dosto ke saath yeh video share karo aur socho kaun fass sakta hai is funny deal mein.",
+      "description": "White colour series ka day 2 chal raha hai jisme fish pan-fried noodles aur fried ice cream ka mazedaar deal hai. Jisko fried ice cream zyada pasand aayegi, wahi noodles ka bill bharega.",
+      "keywords": [
+        "white colour series",
+        "fish noodles",
+        "fried ice cream",
+        "facebook food video"
+      ],
+      "hashtags": [
+        "WhiteSeries",
+        "FoodChallenge",
+        "NoodlesBill"
+      ],
+      "cta": "Share karo apne foodie dosto ke saath yeh video!",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "threads",
+      "title": "Fried ice cream kisko sabse zyada pasand aayegi?",
+      "hook": "Jisko fried ice cream zyada pasand aayegi, noodles ka bill wahi bharega.",
+      "caption": "White colour series day 2 par chal raha hai fish pan-fried noodles aur fried ice cream ka chakkar. Deal simple hai: jisko fried ice cream zyada pasand aayegi, noodles ka bill wahi bharega!",
+      "description": "White colour series day 2 ki baatein jisme fish noodles aur fried ice cream ke deal par charcha ho rahi hai.",
+      "keywords": [
+        "white colour series",
+        "fried ice cream",
+        "noodles bill"
+      ],
+      "hashtags": [
+        "WhiteSeries",
+        "FoodDeal"
+      ],
+      "cta": "Tumhe kaunsi ice cream sabse zyada pasand hai?",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "pinterest",
+      "title": "White colour series day 2 fish pan-fried noodles aur fried ice cream",
+      "hook": "White colour series day 2 par dekho fish pan-fried noodles aur fried ice cream ka mazedaar game.",
+      "caption": "White colour series day 2 explore kar raha hai fish pan-fried noodles aur fried ice cream ka yeh naya aur mazedaar deal. Jisko fried ice cream zyada pasand aayegi, wahi noodles ka bill bharega! Save karo yeh fun food idea.",
+      "description": "White colour series ka day 2 jisme fish pan-fried noodles aur fried ice cream ke saath yeh naya deal shamil hai.",
+      "keywords": [
+        "white colour series",
+        "fish pan fried noodles",
+        "fried ice cream",
+        "food ideas"
+      ],
+      "hashtags": [
+        "WhiteSeries",
+        "FoodChallenge"
+      ],
+      "cta": "Pin this post agar tumhe bhi aise mazedaar food challenges pasand hain.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "snapchat",
+      "title": "Fried ice cream ya noodles?",
+      "hook": "Day 2 white colour series mein fish pan-fried noodles aur fried ice cream ka deal.",
+      "caption": "White colour series day 2 par aa gaya hai fish pan-fried noodles aur fried ice cream ka naya deal. Jisko fried ice cream zyada pasand aayegi, noodles ka bill wahi bharega!",
+      "description": "White colour series day 2 ka snap jisme fish noodles aur fried ice cream ka deal dikhaya gaya hai.",
+      "keywords": [
+        "white colour series",
+        "fried ice cream",
+        "noodles"
+      ],
+      "hashtags": [
+        "WhiteSeries",
+        "SnapchatFood"
+      ],
+      "cta": "Tap karke poora dekho!",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "review": {
+    "factualErrors": [],
+    "languageErrors": [],
+    "promiseMismatches": [],
+    "revisions": [],
+    "scores": {
+      "specificity": 5,
+      "naturalVoice": 5,
+      "curiosity": 5,
+      "platformFit": 5
+    }
+  },
+  "checks": [
+    "snapchat.title: use natural primary-language prose, not English.",
+    "snapchat.cta: use natural primary-language prose, not English."
+  ],
+  "issues": [
+    "snapchat.title: use natural primary-language prose, not English.",
+    "snapchat.cta: use natural primary-language prose, not English."
+  ]
+}

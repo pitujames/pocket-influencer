@@ -1,0 +1,13 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { cancelCloudScheduleAction } from "@/app/actions/cloud-schedule";
+import { scheduleStage } from "@/domain/scheduled-release";
+import { displayTime } from "@/domain/display-time";
+export type ScheduledReleaseView = { id: string; platform: string; status: string; publishAt: string; readyBy: string; readyAt: string | null; checkedAt: string | null; receiptKind: string | null; error: string | null; readyDeadlineMissed: boolean };
+export function ScheduledReleaseStatus({ projectId, schedules, workerReady }: { projectId: string; schedules: ScheduledReleaseView[]; workerReady: boolean }) {
+  const router = useRouter(), [busy, setBusy] = useState(false), [message, setMessage] = useState("");
+  if (!schedules.length) return null;
+  return <section className="surface" style={{ padding: 24, marginTop: 20 }} aria-label="Cloud release schedule"><h2>Your scheduled release</h2><p>{workerReady ? "Cloud posting worker connected. Your PC can be closed." : "Posting worker is not currently verified. Native provider schedules may still run; cloud-timed sends need attention."} <Link href="/settings/scheduler">Scheduler setup</Link></p>{schedules.map(s => <article key={s.id} style={{ borderTop: "1px solid var(--border)", padding: "16px 0" }}><h3>{s.platform} · {displayTime(s.publishAt)}</h3><p><strong>{scheduleStage(s.status)}</strong></p><p>Ready-by check: {displayTime(s.readyBy)}. {s.readyAt ? `Processing confirmed ${displayTime(s.readyAt)}.` : "Processing readiness not yet confirmed."}</p>{s.readyDeadlineMissed && <p role="alert">The platform was not ready at the 15-minute check. Review the original upload.</p>}{s.error && <p role="alert">{s.error}</p>}{s.checkedAt && <small>Last check: {displayTime(s.checkedAt)}</small>}{["pending", "processing", "ready"].includes(s.status) && s.receiptKind !== "native" && <p><button className="btn" disabled={busy} onClick={async () => { setBusy(true); try { const r = await cancelCloudScheduleAction({ projectId, platform: s.platform }); setMessage(r.ok ? "Cloud schedule cancelled." : r.error); router.refresh(); } catch { setMessage("Cancellation is not confirmed. Check this schedule before another attempt."); } finally { setBusy(false); } }}>Cancel this cloud schedule</button></p>}{s.receiptKind === "native" && s.status !== "published" && <p>To change or cancel an accepted native schedule, use YouTube Studio or Facebook Planner. Do not upload a second copy.</p>}</article>)}<button className="btn" disabled={busy} onClick={() => router.refresh()}>Refresh schedule status</button>{message && <p role="status">{message}</p>}</section>;
+}

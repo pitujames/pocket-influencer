@@ -1,0 +1,15 @@
+import Link from "next/link";
+import {currentUser} from "@/lib/current-user";
+import {loadEditorHandoffForViewer} from "@/data/editor-brief-access";
+import {HANDOFF_STATUS_LABEL} from "@/domain/media-handoff";
+import "../../handoff/handoff.css";
+
+export const dynamic="force-dynamic";
+export const revalidate=0;
+export default async function EditorHandoffPage({searchParams}:{searchParams:Promise<{project?:string}>}){
+  const user=await currentUser(),{project}=await searchParams;
+  const workspace=user?await loadEditorHandoffForViewer({id:user.id,email:user.email,emailVerified:user.emailVerified===true},project):null;
+  if(!workspace)return <main className="content"><span className="eyebrow">Private editor brief</span><h1>This brief is unavailable.</h1><p>Use the exact verified Google login selected by the project owner. Access may be disabled, revoked or not granted. This link does not grant Drive access.</p>{!user&&<Link className="btn" href="/login">Sign in with your own Google account</Link>}</main>;
+  const handoff=workspace.handoff;
+  return <main className="content handoff-page"><div className="media-handoff"><header><span className="eyebrow">{workspace.ownerPreview?"Owner preview":"Assigned project"} · View only</span><h1>{workspace.project.title}</h1><p>Only this saved editor handoff is available here. No editing, publishing, AI or owner account access is granted.</p></header><section className="handoff-boundary"><div><strong>Google Drive permissions are separate.</strong><p>Folder sharing, storage and file permissions have not been verified by CreatorCrew. Ask the owner if Drive denies access; do not request their password or account login.</p></div></section><div className="handoff-folders">{[{title:"Raw footage — read/download intent",url:handoff.rawFolderUrl},{title:"Separate editor exports",url:handoff.exportsFolderUrl}].map(folder=><section key={folder.title} className="surface handoff-folder"><h2>{folder.title}</h2>{folder.url?<a className="btn" href={folder.url} target="_blank" rel="noopener noreferrer">Open folder in Google Drive</a>:<p>Not linked by the owner.</p>}<small>Do not edit, move or delete raw originals.</small></section>)}</div><section className="surface handoff-copy"><span className="eyebrow">{HANDOFF_STATUS_LABEL[handoff.status]}</span><p>Target date: {handoff.deadline||"not set"}. Confirm delivery time/timezone with the creator.</p><h2>Editing brief</h2><p className="handoff-preserve-lines">{handoff.brief||"No editing brief supplied."}</p><h2>References</h2><p className="handoff-preserve-lines">{handoff.references||"None supplied."}</p><h2>Creator feedback</h2><p className="handoff-preserve-lines">{handoff.creatorNotes||"None yet."}</p><p>Deliver new versions only into the separate exports folder. The creator reviews the actual final video and approves any publication through CreatorCrew's normal release flow.</p></section>{workspace.ownerPreview&&<Link className="btn" href={`/handoff?project=${workspace.project.id}`}>Back to your owner handoff</Link>}</div></main>;
+}

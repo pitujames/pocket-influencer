@@ -1,0 +1,3 @@
+import Link from "next/link";
+import {ArrowRight,FolderOpen} from "lucide-react";
+export function MediaHandoffEntry({projectId}:{projectId:string}){return <section className="surface" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:18,flexWrap:"wrap",padding:22,marginTop:22}}><div style={{display:"flex",gap:14,alignItems:"center"}}><FolderOpen size={22}/><div><strong>Raw footage & editor brief</strong><p className="muted" style={{margin:"6px 0 0"}}>Save private Drive folder links and a clear handoff. Editor access requires separate owner approval.</p></div></div><Link className="btn" href={`/handoff?project=${projectId}`}>Drive & editor brief <ArrowRight size={14}/></Link></section>;}

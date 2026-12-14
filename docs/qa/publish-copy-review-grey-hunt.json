@@ -1,0 +1,218 @@
+{
+  "attempt": 3,
+  "brief": {
+    "facts": [
+      {
+        "fact": "Jambli Naka, Thane ke Devi mele mein grey food dhoondhne ki race hai.",
+        "sourceQuote": "Jambli Naka, Thane ke Devi mele mein grey food dhoondhne ki race."
+      },
+      {
+        "fact": "Internet aur roads par grey khana nahi mila.",
+        "sourceQuote": "Internet aur roads par grey khana nahi mila."
+      },
+      {
+        "fact": "Jo pehle grey food dhoondhega woh winner, loser bill bharega.",
+        "sourceQuote": "Jo pehle grey food dhoondhega woh winner, loser bill bharega."
+      },
+      {
+        "fact": "Kya mila aur kaun jeeta abhi nahi bataya.",
+        "sourceQuote": "Kya mila aur kaun jeeta abhi nahi bataya."
+      }
+    ],
+    "unknowns": [
+      "Kaunsa grey food mila ya nahi mila",
+      "Race mein kaun jeeta",
+      "Bill kisne bhara"
+    ],
+    "audienceLanguage": "Hinglish",
+    "angles": [
+      {
+        "angle": "Jambli Naka ke Devi mele mein grey khana dhoondhne nikle, kya sach mein milega?",
+        "tension": "Internet aur roads par fail hone ke baad kya mele ke andar grey khana mil payega?",
+        "reason": "Yeh ek direct open question hai jo viewers ko end tak video dekhne ke liye hook karta hai bina outcome spoil kiye."
+      },
+      {
+        "angle": "Thane ke Devi mele mein grey food ki talaash, race mein kaun jeetega?",
+        "tension": "Race chal rahi hai aur jo pehle dhoondhega woh nahi haarega, par milega kahan?",
+        "reason": "Location aur race ka element combine karke curiosity create karta hai."
+      },
+      {
+        "angle": "Mele ki bheed mein grey khana dhoondhne chale, loser ko bharna padega bill?",
+        "tension": "Loser ko bill bharna padega, isliye yeh race aur bhi interesting ho jati hai.",
+        "reason": "Stakes aur penalty ko highlight karke audience ka engagement badhata hai."
+      }
+    ],
+    "selectedAngle": 0,
+    "platformDirections": [
+      {
+        "platform": "youtube",
+        "direction": "Jambli Naka ke Devi mele mein grey food dhoondhne ki race aur open curiosity par focus karein."
+      },
+      {
+        "platform": "instagram",
+        "direction": "Short spoken line about searching grey food in Thane mela with a comment question."
+      },
+      {
+        "platform": "facebook",
+        "direction": "Shareable context about searching for grey food in the crowded Jambli Naka Devi mela."
+      },
+      {
+        "platform": "threads",
+        "direction": "Aapse kabhi Thane ke mele mein koi ajeeb rang ka khana dhoondha hai?"
+      },
+      {
+        "platform": "pinterest",
+        "direction": "Devi mela food hunt challenge in Thane Jambli Naka."
+      },
+      {
+        "platform": "snapchat",
+        "direction": "Mele mein grey khana mila kya?"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "platform": "youtube",
+      "title": "Itne bade mele mein grey khana dhoondhne chale, kya sach mein milega?",
+      "hook": "Internet aur roads par dhoondhne ke baad bhi grey khana nahi mila, toh kya Jambli Naka ke is Devi mele ke andar woh mil payega?",
+      "caption": "Jambli Naka ke Devi mele mein grey food dhoondhne ki race shuru ho chuki hai. Jo pehle grey khana dhoondhega woh winner hoga aur loser ko sara bill bharna padega. Internet aur roads par toh kuch nahi mila, dekhte hain mele ke andar kya milta hai aur kaun jeeta yeh game.",
+      "description": "Thane ke Jambli Naka Devi mele mein hum nikle hain ek ajeeb mission par, jahan grey food dhoondhna hai. Internet aur sadkon par toh kuch haath nahi laga, ab mele ki bheed mein hi asli talash hai. Jo pehle dhoondhega woh jeetega aur loser bill bharega. Video poori dekhiye aur jaaniye kya hume kuch mila ya nahi.",
+      "keywords": [
+        "grey food challenge",
+        "Jambli Naka mela",
+        "Thane food hunt",
+        "Devi mela food",
+        "food race challenge"
+      ],
+      "hashtags": [
+        "JambliNaka",
+        "DeviMela",
+        "FoodHunt",
+        "Thane"
+      ],
+      "cta": "Comments mein batao, kya aapko lagta hai mele mein grey khana mila hoga?",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "instagram",
+      "title": "Mele ke andar grey khana dhoondhne ki race mein kya hoga?",
+      "hook": "Sadkon par haath lagi niraasha, ab mele mein hai asli talash.",
+      "caption": "Jambli Naka ke Devi mele mein grey food dhoondhne ki race chal rahi hai. Rules simple hain: jo pehle grey khana dhoondhega woh winner, aur loser bharega bill. Internet aur roads par toh khana nahi mila, toh kya mele ke andar mila hoga?",
+      "description": "Instagram reel caption detailing the grey food search at Jambli Naka mela with loser penalty.",
+      "keywords": [
+        "grey food",
+        "mela challenge",
+        "Thane food",
+        "street food race"
+      ],
+      "hashtags": [
+        "FoodChallenge",
+        "Thane",
+        "Mela"
+      ],
+      "cta": "Aapke hisaab se kya mele mein grey khana milna possible hai? Comments mein likho.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "facebook",
+      "title": "Jambli Naka ke Devi mele mein grey food ki talash",
+      "hook": "Jab internet aur roads par grey khana nahi mila, toh hum chale seedhe Thane ke Devi mele mein.",
+      "caption": "Jambli Naka ke Devi mele mein grey food dhoondhne ki ek mazedaar race shuru ho chuki hai. Jab internet aur sadkon par kuch nahi mila, toh humne mele ka rukh kiya. Jo pehle grey khana dhoondhega woh winner banega aur loser ko poora bill bharna padega. Dekhte hain is bheed mein kya milta hai.",
+      "description": "Facebook video post about the food race inside Jambli Naka Devi mela in Thane where internet searches failed and the hunt moved to the crowded fair.",
+      "keywords": [
+        "Thane mela",
+        "grey food hunt",
+        "Jambli Naka",
+        "food challenge game"
+      ],
+      "hashtags": [
+        "ThaneFood",
+        "DeviMela",
+        "FoodChallenge"
+      ],
+      "cta": "Apne dosto ke sath share karo aur batao kaun is race mein haar kar bill bharta.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "threads",
+      "title": "Mele mein grey khana dhoondhna kitna mushkil hai?",
+      "hook": "Internet aur roads par haarne ke baad kya mele mein grey khana mila hoga?",
+      "caption": "Jambli Naka ke Devi mele mein grey food dhoondhne chale the. Sadkon par toh kuch nahi mila. Jo pehle dhoondhega woh winner, loser bharega bill. Kya lagta hai, mila hoga ya nahi?",
+      "description": "Threads post discussing the grey food search in Thane Devi mela.",
+      "keywords": [
+        "grey food",
+        "thane",
+        "mela"
+      ],
+      "hashtags": [
+        "Thane",
+        "FoodHunt"
+      ],
+      "cta": "Apna guess comments mein batao.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "pinterest",
+      "title": "Jambli Naka Devi mela mein grey food ki talaash",
+      "hook": "Bheed bhare Thane ke Devi mele mein grey khana dhoondhne ki race.",
+      "caption": "Jambli Naka ke Devi mele mein grey food dhoondhne ki race. Jab internet aur roads par kuch nahi mila, toh race mele ke andar pahunchi. Jo pehle grey khana dhoondhega woh winner aur loser bill bharega.",
+      "description": "Visual story description of the food hunt race at Jambli Naka Devi mela in Thane where participants search for grey food under a winner-stays, loser-pays rule.",
+      "keywords": [
+        "Thane mela",
+        "food challenge",
+        "grey food",
+        "Jambli Naka"
+      ],
+      "hashtags": [
+        "FoodRace",
+        "Thane"
+      ],
+      "cta": "Click karke dekho ki kya hume mele mein grey khana mila.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "snapchat",
+      "title": "Mele mein grey khana mila kya?",
+      "hook": "Sadkon par fail hone ke baad ab mele mein chal rahi hai grey food ki race.",
+      "caption": "Jambli Naka ke Devi mele mein grey food dhoondhne ki race. Jo pehle dhoondhega woh winner, loser bharega bill!",
+      "description": "Snapchat spotlight story of the grey food search at Thane Devi mela.",
+      "keywords": [
+        "grey food",
+        "mela race",
+        "thane"
+      ],
+      "hashtags": [
+        "Thane",
+        "Mela"
+      ],
+      "cta": "Video swipe up karke poora dekho.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "review": {
+    "factualErrors": [],
+    "languageErrors": [],
+    "promiseMismatches": [],
+    "revisions": [],
+    "scores": {
+      "specificity": 5,
+      "naturalVoice": 5,
+      "curiosity": 5,
+      "platformFit": 5
+    }
+  },
+  "checks": [
+    "instagram.description: use natural primary-language prose, not English.",
+    "facebook.description: use natural primary-language prose, not English.",
+    "threads.description: use natural primary-language prose, not English.",
+    "pinterest.description: use natural primary-language prose, not English.",
+    "snapchat.description: use natural primary-language prose, not English."
+  ],
+  "issues": [
+    "instagram.description: use natural primary-language prose, not English.",
+    "facebook.description: use natural primary-language prose, not English.",
+    "threads.description: use natural primary-language prose, not English.",
+    "pinterest.description: use natural primary-language prose, not English.",
+    "snapchat.description: use natural primary-language prose, not English."
+  ]
+}

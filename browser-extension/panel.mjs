@@ -1,0 +1,23 @@
+import {taskURL} from "./protocol.mjs";
+const byId=id=>document.getElementById(id);
+let current=null,busy=false;
+async function command(name){const result=await chrome.runtime.sendMessage({command:name});if(!result?.ok)throw new Error(result?.error??"Companion is unavailable. Reopen its panel.");return result.value;}
+function render(state){current=state;const binding=state?.binding,pending=state?.pending;byId("current-task").hidden=!binding;for(const link of document.querySelectorAll("[data-task]"))link.href=taskURL(link.dataset.task,binding?.packet);byId("binding").hidden=!binding;byId("connect-help").hidden=Boolean(binding);byId("pending").hidden=!pending;byId("run-card").hidden=!binding||Boolean(binding.packet.handoff);byId("creator").textContent=binding?"Back to my CreatorCrew task →":"Start in CreatorCrew →";
+ byId("notice").hidden=!binding&&!state?.pending;byId("notice").textContent=state?.notice??"Open a task above to get started.";
+ byId("channel").textContent=binding?.packet.channelName??"";byId("title").textContent=binding?.packet.title??"";
+ byId("task").textContent=binding?`${binding.packet.task} · ${binding.packet.destination==="review"?"Compare the two saved answers":"Create an answer"}`:"";
+ byId("binding-version").textContent=binding?`Saved brief version ${binding.packet.version}. Assistant account, analytics permissions and entitlement not checked.`:"";
+ byId("copy").textContent=`Copy & open ${binding?.packet.assistant==="meta_ai"?"Meta AI":"Gemini"} ↗`;byId("prompt").value=binding?.packet.prompt??"";byId("answer").textContent=pending?.text??"";byId("answer-length").textContent=pending?`${pending.text.length.toLocaleString()} characters · selected by you, model not independently verified`:"";
+ byId("destination").textContent=pending?.destination==="review"?"COMPARISON NOTES":"PRO ANSWER";
+ for(const id of ["copy","gemini"])byId(id).disabled=!binding||busy||Boolean(binding.packet.handoff);byId("status").disabled=!binding||busy;
+ byId("load").disabled=busy;byId("import").disabled=!pending||busy||["preview_ready","uncertain"].includes(state?.receipt?.status);
+ byId("import").hidden=["preview_ready","uncertain"].includes(state?.receipt?.status);byId("run-title").textContent=state?.launch?.status==="opened"?"Your assistant is open":"Open your assistant";byId("run-help").textContent=state?.launch?.status==="opened"?"Your task was copied. Paste and press Send in the assistant tab. Use the button below only if you need to copy it again.":"Copy your task, then paste and press Send in your assistant.";byId("receipt").textContent=state?.receipt?.status==="preview_ready"?"Website preview acknowledged. Saving/handoff not yet confirmed.":state?.receipt?.status==="uncertain"?"Import uncertain. Do not resend blindly; inspect the website and check status.":state?.savedStatus?`Saved status: ${state.savedStatus.replaceAll("_"," ")}`:"";
+}
+async function run(name){if(busy)return;busy=true;render(current);try{const value=await command(name);if(["load","import","status","discard","clear"].includes(name))render(value);}catch(error){byId("notice").textContent=error.message;}finally{busy=false;if(current)render({...current,notice:byId("notice").textContent});}}
+for(const name of ["load","import","status","discard","clear"])byId(name).addEventListener("click",()=>void run(name));
+byId("creator").addEventListener("click",()=>void run("openCreator"));byId("gemini").addEventListener("click",()=>void run("openAssistant"));
+byId("copy").addEventListener("click",async()=>{if(!current?.binding||busy)return;try{await navigator.clipboard.writeText(current.binding.packet.prompt);await command("openAssistant");byId("notice").textContent="Exact brief copied and your selected assistant opened. Paste and press Send there yourself. No model has run yet.";}catch{byId("notice").textContent="Clipboard unavailable. Open Review the prompt and copy its text manually.";}});
+if(globalThis.chrome?.runtime?.id){
+ chrome.storage.onChanged.addListener((changes,area)=>{if(area!=="session")return;if(changes.creatorcrewCompanion)render(changes.creatorcrewCompanion.newValue??null);if(changes.creatorcrewCompanionError?.newValue)byId("notice").textContent=changes.creatorcrewCompanionError.newValue;});
+ try{render(await command("read"));const error=(await chrome.storage.session.get("creatorcrewCompanionError")).creatorcrewCompanionError;if(error)byId("notice").textContent=error;}catch{byId("notice").textContent="Companion could not start. Close and reopen this panel.";}
+}else{for(const button of document.querySelectorAll("button"))button.disabled=true;byId("notice").textContent="Layout preview only. Install and open the Chrome extension to use its browser controls. No model or browser access is running here.";}

@@ -1,0 +1,401 @@
+{
+  "checkedAt": "2026-10-24T14:58:02.466Z",
+  "scope": "isolated local production server, anonymous reads only",
+  "concurrency": 4,
+  "requests": 64,
+  "passed": 64,
+  "p95Ms": 104,
+  "elapsedMs": 343,
+  "pass": true,
+  "limits": [
+    "Not production traffic, provider load, authenticated load or horizontal PostgreSQL contention",
+    "No production environment or credentials passed to the server",
+    "No model/research/social requests or deliveries"
+  ],
+  "results": [
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 104
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 115
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 118
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 130
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 12
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 16
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 18
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 18
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 16
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 18
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 18
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 10
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 12
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 12
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 10
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 7
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 10
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 21
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 21
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 23
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 23
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 12
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 16
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 13
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 14
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 15
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 5
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 7
+    },
+    {
+      "path": "/api/auth/get-session",
+      "status": 200,
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "path": "/api/automation/health",
+      "status": 401,
+      "pass": true,
+      "ms": 7
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "pass": true,
+      "ms": 8
+    }
+  ]
+}

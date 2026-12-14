@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-16T07:26:55.508Z",
+  "scope": "synthetic local physical backup/restore only",
+  "archiveBytes": 4691058,
+  "sha256": "fb8fa105464c390efc277407c73c2a2faad0b0764411de3fdf2edaffdb26413d",
+  "restoreMs": 674,
+  "checks": 4,
+  "productionDatabaseAccessed": false,
+  "externalRequests": 0,
+  "limits": [
+    "Not a managed PostgreSQL backup or PITR test",
+    "Does not include Blob media bytes",
+    "No production encryption key or secret was exported",
+    "Restore must remain paused until remote receipts and queues are reconciled"
+  ]
+}

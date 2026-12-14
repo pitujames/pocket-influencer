@@ -1,0 +1,3 @@
+import {WorkerReadiness} from "@/components/WorkerReadiness";
+import "@/app/settings/readiness/readiness.css";
+export default function WorkersPreview(){return <main className="content readiness-page"><p>LOCAL FICTIONAL PREVIEW · No saved account, provider or worker was accessed.</p><div className="readiness-grid"><WorkerReadiness workers={[{channelId:"00000000-0000-4000-8000-000000000001",channelName:"Fictional food show",comments:{ready:true,configured:true,paused:false,commentsOnly:true,lastCompletedAt:"2026-11-08T13:00:00Z",message:"Comment worker completion verified."},posting:{ready:false,configured:true,lastCompletedAt:null,message:"Posting worker has not completed a recent run. Scheduling is unavailable."}}]}/></div></main>;}

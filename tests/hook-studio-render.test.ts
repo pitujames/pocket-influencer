@@ -1,0 +1,13 @@
+import {expect,it,vi} from "vitest";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+vi.mock("next/navigation",()=>({useRouter:()=>({refresh:vi.fn(),push:vi.fn()})}));
+vi.mock("@/app/actions/hooks",()=>({generateHookDraftAction:vi.fn(),saveHookDraftAction:vi.fn()}));
+vi.mock("@/app/actions/projects",()=>({createOwnIdeaProjectAction:vi.fn()}));
+import {HookStudio} from "@/components/HookStudio";
+import {hookFixtureSaved} from "@/app/dev-preview/workspace-ui/hook-fixture";
+const props={channelName:"Fictional test channel",dna:{languages:["Hinglish"]},dnaUpdatedAt:"2026-11-02T00:00:00Z",nativeMode:true,saved:[],initial:null};
+it("keeps native subscription preparation separate from paid API generation",()=>{const html=renderToStaticMarkup(createElement(HookStudio,props));expect(html).toContain("Work in progress");expect(html).not.toContain("Develop with Companion");expect(html).toContain("only when you choose it and approve a request");expect(html).not.toContain("Copy task for my Pro");expect(html).not.toContain("Bring my assistant&#x27;s result back");expect(html).not.toContain("Hook Builder JSON");expect(html).not.toContain("Build my hook");expect(html).not.toContain("Use my connected API for one model request");});
+it("does not present a blank output as a generated or saved recommendation",()=>{const html=renderToStaticMarkup(createElement(HookStudio,props));expect(html).toContain("Your opening starts here");expect(html).not.toContain("Recommended opening");expect(html).not.toContain("Saved private draft");});
+it("carries the camera position, complete story and payoff in a saved hook view",()=>{const html=renderToStaticMarkup(createElement(HookStudio,{...props,initial:hookFixtureSaved}));expect(html).toContain(hookFixtureSaved.bundle.opening.phonePlacement);expect(html).toContain("Then keep the story moving");expect(html).toContain(hookFixtureSaved.bundle.payoffOwed);expect(html).toContain("Edit the spoken line");expect(html).toContain("Use in my Plan");});
+it("blocks stale-DNA drafts from continuing into a new plan",()=>{const html=renderToStaticMarkup(createElement(HookStudio,{...props,initial:{...hookFixtureSaved,dnaChanged:true}}));expect(html).toContain("Your Channel DNA changed after this draft");expect(html).toMatch(/<button[^>]*disabled=""[^>]*>[\s\S]*?Use in my Plan<\/button>/);});

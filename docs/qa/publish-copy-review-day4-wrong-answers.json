@@ -1,0 +1,209 @@
+{
+  "attempt": 3,
+  "brief": {
+    "facts": [
+      {
+        "fact": "It is day four of the blue colour series",
+        "sourceQuote": "Day4 BLUE colour series."
+      },
+      {
+        "fact": "Japanese blue fried rice with soup costs two hundred rupees",
+        "sourceQuote": "₹200 ka Japanese blue fried rice with soup."
+      },
+      {
+        "fact": "They play rapid fire questions with wrong answers only",
+        "sourceQuote": "Rapid fire questions: wrong answers only, sirf galat jawab."
+      },
+      {
+        "fact": "The winner eats and the loser pays",
+        "sourceQuote": "Winner eats, loser pays."
+      },
+      {
+        "fact": "The winner and total bill outcome are not disclosed",
+        "sourceQuote": "Winner ya total bill nahi bataya."
+      }
+    ],
+    "unknowns": [
+      "Who won the rapid fire game",
+      "What the total bill amount was",
+      "Exact names of the participants"
+    ],
+    "audienceLanguage": "Hinglish",
+    "angles": [
+      {
+        "angle": "Sirf galat jawab dekar blue fried rice kaun jeetega?",
+        "tension": "Giving only wrong answers in rapid fire to win food",
+        "reason": "It highlights the unique game mechanic directly in Hinglish without spoiling the unknown result."
+      },
+      {
+        "angle": "Do sau rupaye ke Japanese blue fried rice ke liye yeh rapid fire khelega kaun?",
+        "tension": "Risks and stakes over a specific blue dish",
+        "reason": "It frames the specific item and price into a compelling conversational question."
+      },
+      {
+        "angle": "Day four ki blue series mein galat jawab dekar bill kaun bharega?",
+        "tension": "Deciding who pays based on intentional wrong answers",
+        "reason": "It creates immediate suspense about the loser paying the bill."
+      }
+    ],
+    "selectedAngle": 0,
+    "platformDirections": [
+      {
+        "platform": "youtube",
+        "direction": "Blue colour series ka day four hai aur ₹200 ka Japanese blue fried rice khane ke liye rapid fire mein sirf galat jawab dene hain. Dekhte hain kaun jeetega aur kaun bill bharega."
+      },
+      {
+        "platform": "instagram",
+        "direction": "Sirf galat jawab do aur blue fried rice jeeto! Tumhe kya lagta hai kisne bill bhara hoga? Comments mein batao."
+      },
+      {
+        "platform": "facebook",
+        "direction": "Day 4 blue colour series mein aaj hum try kar rahe hain ₹200 ka Japanese blue fried rice with soup. Rapid fire round mein sirf galat jawab dene ka rule hai jisme winner khayega aur loser bill bharega."
+      },
+      {
+        "platform": "threads",
+        "direction": "Galat jawab dekar khana jeetna kitna mushkil ho sakta hai? #BlueSeries #Hinglish"
+      },
+      {
+        "platform": "pinterest",
+        "direction": "Day four blue colour series challenge featuring Japanese blue fried rice with soup and rapid fire wrong answer game."
+      },
+      {
+        "platform": "snapchat",
+        "direction": "Galat jawab do aur blue fried rice jeeto!"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "platform": "youtube",
+      "title": "Sirf galat jawab dekar ₹200 ka Japanese blue fried rice kaun jeetega?",
+      "hook": "Blue colour series ka day four hai aur ₹200 ka Japanese blue fried rice khane ke liye rapid fire mein sirf galat jawab dene hain.",
+      "caption": "Day four ki blue series mein aaj hum khel rahe hain rapid fire jisme dene hain sirf galat jawab. Rule simple hai, winner khayega aur loser bill bharega. Kya lagta hai kisne jeeta hoga?",
+      "description": "Day four ki blue colour series mein try kiya ₹200 ka Japanese blue fried rice with soup. Rapid fire round ka rule hai sirf galat jawab dena, jisme winner khata hai aur loser bill bharta hai. Pura mazaa dekhiye video mein.",
+      "keywords": [
+        "blue fried rice",
+        "rapid fire game",
+        "blue series",
+        "japanese fried rice",
+        "food challenge hinglish"
+      ],
+      "hashtags": [
+        "BlueSeries",
+        "FoodChallenge",
+        "Hinglish"
+      ],
+      "cta": "Comments mein batao ki is rapid fire mein kaun jeeta hoga.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "instagram",
+      "title": "Sirf galat jawab do aur blue fried rice jeeto!",
+      "hook": "Sirf galat jawab do aur blue fried rice jeeto!",
+      "caption": "Rapid fire mein sirf galat jawab dene hain aur jo jeetega woh khayega, loser bill bharega. Tumhe kya lagta hai kisne bill bhara hoga? Comments mein batao.",
+      "description": "Instagram reel par blue series rapid fire challenge chal raha hai jisme ₹200 ka Japanese blue fried rice aur soup try kiya gaya.",
+      "keywords": [
+        "blue fried rice",
+        "rapid fire",
+        "food challenge",
+        "hinglish reels"
+      ],
+      "hashtags": [
+        "BlueSeries",
+        "FoodChallenge"
+      ],
+      "cta": "Comments mein batao.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "facebook",
+      "title": "Day 4 blue colour series mein galat jawab dekar bill kaun bharega?",
+      "hook": "Day 4 blue colour series mein aaj hum try kar rahe hain ₹200 ka Japanese blue fried rice with soup.",
+      "caption": "Day 4 blue colour series mein aaj hum try kar rahe hain ₹200 ka Japanese blue fried rice with soup. Rapid fire round mein sirf galat jawab dene ka rule hai jisme winner khayega aur loser bill bharega. Share karo apne dosto ke sath.",
+      "description": "Facebook video post jisme blue series food challenge aur rapid fire questions ke sath ₹200 ka Japanese blue fried rice dikhaya gaya hai.",
+      "keywords": [
+        "blue series",
+        "japanese fried rice",
+        "food challenge",
+        "facebook video"
+      ],
+      "hashtags": [
+        "BlueSeries",
+        "FoodChallenge"
+      ],
+      "cta": "Apne dosto ke sath share karo.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "threads",
+      "title": "Galat jawab dekar khana jeetna kitna mushkil hai?",
+      "hook": "Galat jawab dekar khana jeetna kitna mushkil hai?",
+      "caption": "Galat jawab dekar khana jeetna kitna mushkil ho sakta hai? Winner khayega aur loser bill bharega. #BlueSeries #Hinglish",
+      "description": "Threads par blue series challenge aur rapid fire game ke baare mein baat ki gayi hai.",
+      "keywords": [
+        "blue series",
+        "food challenge",
+        "hinglish"
+      ],
+      "hashtags": [
+        "BlueSeries",
+        "Hinglish"
+      ],
+      "cta": "Apna jawab do.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "pinterest",
+      "title": "Sirf galat jawab dekar blue fried rice kaun jeetega?",
+      "hook": "Day four ki blue series mein rapid fire game aur ₹200 ka Japanese blue fried rice.",
+      "caption": "Day four blue colour series mein ₹200 ka Japanese blue fried rice with soup try kar rahe hain. Is challenge mein rapid fire questions ke sirf galat jawab dene hain jisme winner khayega aur loser bill bharega.",
+      "description": "Day four blue colour series challenge mein ₹200 ka Japanese blue fried rice with soup aur rapid fire wrong answer game ka maza lo.",
+      "keywords": [
+        "blue fried rice",
+        "blue series",
+        "food challenge",
+        "rapid fire",
+        "japanese rice"
+      ],
+      "hashtags": [
+        "BlueSeries",
+        "FoodChallenge",
+        "Hinglish"
+      ],
+      "cta": "Yeh challenge save karo.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "platform": "snapchat",
+      "title": "Galat jawab do aur blue fried rice jeeto!",
+      "hook": "Galat jawab do aur blue fried rice jeeto!",
+      "caption": "Galat jawab do aur ₹200 ka blue fried rice jeeto! Winner khayega, loser bill bharega.",
+      "description": "Snapchat story mein blue fried rice challenge aur rapid fire game ka maza liya gaya.",
+      "keywords": [
+        "blue fried rice",
+        "snapchat",
+        "food"
+      ],
+      "hashtags": [
+        "BlueSeries",
+        "Challenge"
+      ],
+      "cta": "Tap to watch.",
+      "sourceArtifactId": "11111111-1111-4111-8111-111111111111"
+    }
+  ],
+  "review": {
+    "factualErrors": [],
+    "languageErrors": [],
+    "promiseMismatches": [],
+    "revisions": [],
+    "scores": {
+      "specificity": 5,
+      "naturalVoice": 5,
+      "curiosity": 5,
+      "platformFit": 5
+    }
+  },
+  "checks": [],
+  "issues": []
+}

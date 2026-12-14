@@ -1,0 +1,4 @@
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+function key(){const value=process.env.ENCRYPTION_KEY;if(!value)throw new Error("ENCRYPTION_KEY is not configured");const raw=Buffer.from(value,"base64");if(raw.length!==32)throw new Error("ENCRYPTION_KEY must be 32 random bytes encoded as base64");return raw}
+export function encryptSecret(value:string){const iv=randomBytes(12),cipher=createCipheriv("aes-256-gcm",key(),iv),body=Buffer.concat([cipher.update(value,"utf8"),cipher.final()]),tag=cipher.getAuthTag();return [iv,tag,body].map(x=>x.toString("base64url")).join(".")}
+export function decryptSecret(value:string){const[iv,tag,body]=value.split(".").map(x=>Buffer.from(x,"base64url"));const decipher=createDecipheriv("aes-256-gcm",key(),iv);decipher.setAuthTag(tag);return Buffer.concat([decipher.update(body),decipher.final()]).toString("utf8")}

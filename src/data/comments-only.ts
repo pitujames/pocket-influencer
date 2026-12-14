@@ -1,0 +1,24 @@
+import "server-only";
+import {and,desc,eq,inArray} from "drizzle-orm";
+import {db,databaseConfigured} from "@/db/client";
+import {accounts,artifacts,channels,comments,jobs,platformConnections,projects,publications} from "@/db/schema";
+import {currentUser} from "@/lib/current-user";
+import {replyPlatforms,type ReplyPlatform} from "@/domain/reply-status";
+import {commentsStatus,readCommentsSettings,type CommentsSettings} from "@/domain/comments-only";
+import {replyActivity,type ReplyActivity} from "@/domain/reply-activity";
+import {commentSchedulerStatus} from "@/automation/comment-scheduler";
+export type CommentsVideo={id:string;channelId:string;title:string;posts:Array<{platform:ReplyPlatform;url:string|null}>;status:"on"|"off"|"ended"|"drafts";endsAt:string|null;settings:CommentsSettings|null;lastCheck:string|null;lastCheckedAt?:string|null;confirmedReplies?:number;activity?:ReplyActivity};
+export type CommentsWorkspace={channels:Array<{id:string;name:string;ready:boolean;connected:ReplyPlatform[]}>;videos:CommentsVideo[]};
+export async function loadCommentsWorkspace():Promise<CommentsWorkspace|null>{
+ if(!databaseConfigured)return null;const user=await currentUser();if(!user)return null;const owned=await db.select({id:channels.id,name:channels.name}).from(channels).where(eq(channels.userId,user.id));if(!owned.length)return{channels:[],videos:[]};const ids=owned.map(v=>v.id);
+ const[rows,connections,google]=await Promise.all([db.select({project:projects,post:publications}).from(projects).innerJoin(publications,and(eq(publications.projectId,projects.id),eq(publications.status,"published"),inArray(publications.platform,[...replyPlatforms]))).where(inArray(projects.channelId,ids)).orderBy(desc(projects.updatedAt)),db.select({channelId:platformConnections.channelId,platform:platformConnections.platform,status:platformConnections.status}).from(platformConnections).where(inArray(platformConnections.channelId,ids)),db.select({scope:accounts.scope}).from(accounts).where(and(eq(accounts.userId,user.id),eq(accounts.providerId,"google"))).limit(1)]);
+ const policyRows=rows.length?await db.select({projectId:jobs.projectId,status:jobs.status,input:jobs.input,output:jobs.output}).from(jobs).where(and(inArray(jobs.projectId,[...new Set(rows.map(v=>v.project.id))]),eq(jobs.type,"auto_reply_policy"))):[];
+ const projectIds=[...new Set(rows.map(v=>v.project.id))];
+ const deliveryRows=projectIds.length?await db.select({id:jobs.id,projectId:jobs.projectId,status:jobs.status,output:jobs.output,createdAt:jobs.createdAt,updatedAt:jobs.updatedAt}).from(jobs).where(and(inArray(jobs.projectId,projectIds),eq(jobs.type,"post_reply"))):[];
+ const drafts=rows.length?await db.select({publicationId:comments.publicationId,replied:comments.replied,replyDraft:comments.replyDraft}).from(comments).where(inArray(comments.publicationId,rows.map(v=>v.post.id))):[];
+ const policies=new Map(policyRows.map(v=>[v.projectId,v]));const videoMap=new Map<string,CommentsVideo>();for(const row of rows){const policy=policies.get(row.project.id);const video=videoMap.get(row.project.id)??{id:row.project.id,channelId:row.project.channelId,title:row.project.title,posts:[],status:policy?commentsStatus(policy.status,policy.input):"off",endsAt:typeof policy?.input.expiresAt==="string"?policy.input.expiresAt:null,settings:policy?readCommentsSettings(policy.input):null,lastCheck:typeof policy?.output?.message==="string"?policy.output.message:null,lastCheckedAt:typeof policy?.output?.checkedAt==="string"?policy.output.checkedAt:null,confirmedReplies:0};video.posts.push({platform:row.post.platform as ReplyPlatform,url:row.post.externalUrl});const postIds=new Set(rows.filter(item=>item.project.id===row.project.id).map(item=>item.post.id));video.activity=replyActivity(policy?.output,deliveryRows.filter(item=>item.projectId===row.project.id),drafts.filter(item=>postIds.has(item.publicationId)&&!item.replied&&Boolean(item.replyDraft)).length);video.confirmedReplies=video.activity.confirmed;videoMap.set(video.id,video);}
+ return{channels:await Promise.all(owned.map(async channel=>({...channel,ready:(await commentSchedulerStatus(channel.id)).ready,connected:replyPlatforms.filter(platform=>platform==="youtube"?Boolean(google[0]?.scope?.includes("youtube")):connections.some(v=>v.channelId===channel.id&&v.platform===platform&&v.status==="connected"))}))),videos:[...videoMap.values()]};
+}
+
+export async function isCommentsOnlyProject(projectId:string){if(!databaseConfigured||!/^[0-9a-f-]{36}$/i.test(projectId))return false;const user=await currentUser();if(!user)return false;const[row]=await db.select({id:artifacts.id}).from(artifacts).innerJoin(projects,eq(projects.id,artifacts.projectId)).innerJoin(channels,and(eq(channels.id,projects.channelId),eq(channels.userId,user.id))).where(and(eq(projects.id,projectId),eq(artifacts.kind,"engagement_only"))).limit(1);return Boolean(row);}
+

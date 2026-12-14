@@ -1,0 +1,41 @@
+{
+  "status": "blocked_before_upload",
+  "creatorCrewProjectId": "4a8ef0ec-bb3e-4c5c-a84e-1b83fe9f15f4",
+  "creatorCrewProjectUrl": "https://creatorcrew-studio.vercel.app/edit?project=4a8ef0ec-bb3e-4c5c-a84e-1b83fe9f15f4",
+  "existingInstagramUrl": "https://www.instagram.com/reel/De44InUv6KZ/",
+  "skipInstagram": true,
+  "videoPath": null,
+  "crossPlatformMusicRightsVerified": false,
+  "requestedOtherPlatformCount": 4,
+  "observedConnectedOtherPlatforms": ["youtube", "facebook", "threads"],
+  "fourthDestination": null,
+  "paidGenerationAllowed": false,
+  "paidBoostAllowed": false,
+  "newPublicActionsSent": 0,
+  "copySavedInCreatorCrew": false,
+  "releaseApprovedInCreatorCrew": false,
+  "packages": [
+    {
+      "platform": "youtube",
+      "status": "prepared_locally_not_sent",
+      "title": "9 Din, 9 Colours… Dil Se Thank You ❤️ | Mulund Street Food",
+      "description": "9 din. 9 colours. Aur tum sabka saath. ❤️\n\nAaj koi colour rule nahi, koi challenge nahi—bas Mulund ki streets par mere favourite paneer tikka aur pineapple tikka, aur tum sabke liye dil se THANK YOU! 🙌\n\nHamari 9 days, 9 colours food journey mein saath dene ke liye shukriya. Yeh montage tum sabke naam. 🫶\n\nIs series ka tumhara favourite moment kaunsa tha? Comments mein batao.\n\nTASTE & DARE • Mulund, Mumbai\n\n#TasteAndDare #MulundFood #MumbaiStreetFood",
+      "keywords": ["Mulund street food", "paneer tikka", "pineapple tikka", "Mumbai food vlog", "9 days 9 colours", "Taste and Dare"],
+      "intendedVisibility": "public",
+      "confirmedPublicUrl": null
+    },
+    {
+      "platform": "facebook",
+      "status": "prepared_locally_not_sent",
+      "title": "9 Din, 9 Colours… Aaj Bas Dil Se Thank You ❤️",
+      "caption": "Aaj challenge nahi—sirf thank you. ❤️\n\n9 din, 9 colours aur itne saare food memories! Aaj Mulund ki streets par mere favourite paneer tikka aur pineapple tikka ke saath, tum sabke liye ek chhota sa thank-you montage. 🫶\n\nSeries ka tumhara favourite moment kaunsa tha?\n\n#TasteAndDare #MulundFood #MumbaiStreetFood",
+      "confirmedPublicUrl": null
+    },
+    {
+      "platform": "threads",
+      "status": "prepared_locally_not_sent",
+      "caption": "9 din. 9 colours. Aaj koi challenge nahi—bas Mulund ki streets, favourite paneer tikka + pineapple tikka, aur dil se THANK YOU. ❤️\n\nHamari food journey ka tumhara favourite moment kaunsa tha? 🫶",
+      "confirmedPublicUrl": null
+    }
+  ]
+}

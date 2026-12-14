@@ -1,0 +1,23 @@
+.owner-setup {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.owner-setup span {
+  color: #6f7686;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.owner-setup code {
+  display: block;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #090b12;
+  color: #aeb5c4;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,1 @@
+.project-list{max-height:min(32vh,310px);overflow-y:auto;padding-right:3px;scrollbar-width:thin;scrollbar-color:rgba(139,114,255,.45) transparent}.project-list::-webkit-scrollbar{width:5px}.project-list::-webkit-scrollbar-thumb{background:rgba(139,114,255,.45);border-radius:99px}

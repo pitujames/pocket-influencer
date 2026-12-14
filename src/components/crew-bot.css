@@ -1,0 +1,505 @@
+/* CrewBot Floating Studio Assistant - Triad Design System (Laser Cyan, Volt Green & Crimson Rush) */
+.crew-bot-trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  background: rgba(4, 8, 13, 0.94);
+  backdrop-filter: blur(16px);
+  color: #f5f8f6;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 229, 255, 0.22);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.crew-bot-trigger:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 229, 255, 0.7);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.7), 0 0 26px rgba(0, 229, 255, 0.35);
+}
+
+.crew-bot-pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #00f076;
+  box-shadow: 0 0 10px #00f076;
+  animation: crew-bot-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes crew-bot-ping {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 118, 0.6); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(0, 240, 118, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 240, 118, 0); }
+}
+
+.crew-bot-window {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: 420px;
+  max-width: calc(100vw - 36px);
+  height: 600px;
+  max-height: calc(100vh - 110px);
+  background: #04080d;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 101;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 229, 255, 0.15);
+  overflow: hidden;
+  animation: crew-bot-appear 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes crew-bot-appear {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.crew-bot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 12, 18, 0.95);
+}
+
+.crew-bot-title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crew-bot-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00e5ff, #ff1744);
+  display: grid;
+  place-items: center;
+  color: #04080d;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 229, 255, 0.25);
+}
+
+.crew-bot-heading h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f5f8f6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crew-bot-heading small {
+  display: block;
+  font-size: 11px;
+  color: #8b9991;
+  margin-top: 2px;
+}
+
+.crew-bot-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crew-bot-icon-btn {
+  background: transparent;
+  border: 0;
+  color: #8b9991;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+
+.crew-bot-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f8f6;
+}
+
+.crew-bot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.crew-bot-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 88%;
+  font-size: 13px;
+  line-height: 1.55;
+  animation: crew-bot-fade 0.2s ease-out;
+}
+
+@keyframes crew-bot-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.crew-bot-msg.bot {
+  align-self: flex-start;
+  color: #e6eee9;
+}
+
+.crew-bot-bubble {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #0d1210;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.crew-bot-msg.user {
+  align-self: flex-end;
+}
+
+.crew-bot-msg.user .crew-bot-bubble {
+  background: linear-gradient(135deg, rgba(0, 240, 118, 0.2), rgba(0, 240, 118, 0.08));
+  border: 1px solid rgba(0, 240, 118, 0.35);
+  color: #00f076;
+}
+
+.crew-bot-msg-time {
+  font-size: 10px;
+  color: #64736a;
+  padding: 0 4px;
+}
+
+.crew-bot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.crew-bot-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 240, 118, 0.25);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #e1faed;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.crew-bot-chip:hover {
+  background: rgba(0, 240, 118, 0.15);
+  border-color: #00f076;
+  color: #00f076;
+}
+
+.crew-bot-chip.active {
+  background: #00f076;
+  color: #050706;
+  font-weight: 700;
+  border-color: #00f076;
+}
+
+.crew-bot-action-card {
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(0, 240, 118, 0.05);
+  border: 1px solid rgba(0, 240, 118, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crew-bot-action-card strong {
+  color: #00f076;
+  font-size: 13px;
+}
+
+.crew-bot-action-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.crew-bot-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #00f076;
+  color: #050706;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 12px;
+  transition: all 0.15s ease;
+}
+
+.crew-bot-action-link:hover {
+  background: #05ff80;
+  box-shadow: 0 4px 14px rgba(0, 240, 118, 0.35);
+}
+
+.crew-bot-action-link.secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f8f6;
+}
+
+.crew-bot-action-link.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(0, 240, 118, 0.4);
+}
+
+.crew-bot-footer {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 14, 12, 0.95);
+  display: flex;
+  gap: 8px;
+}
+
+.crew-bot-input {
+  flex: 1;
+  background: #060907;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #f5f8f6;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.crew-bot-input:focus {
+  border-color: #00f076;
+  box-shadow: 0 0 0 2px rgba(0, 240, 118, 0.15);
+}
+
+.crew-bot-send {
+  background: #00f076;
+  border: 0;
+  color: #050706;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.crew-bot-send:hover {
+  background: #05ff80;
+}
+
+/* Mini Teleprompter Component inside Bot */
+.crew-bot-prompter-box {
+  margin-top: 10px;
+  background: #000000;
+  border: 1px solid rgba(0, 240, 118, 0.4);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crew-bot-prompter-screen {
+  height: 120px;
+  overflow-y: hidden;
+  background: #040605;
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: monospace, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #00f076;
+  scroll-behavior: smooth;
+  user-select: none;
+}
+
+.crew-bot-prompter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.crew-bot-prompter-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f5f8f6;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.crew-bot-prompter-btn:hover {
+  background: rgba(0, 240, 118, 0.2);
+  border-color: #00f076;
+  color: #00f076;
+}
+
+.crew-bot-prompter-btn.active {
+  background: #00f076;
+  color: #050706;
+  border-color: #00f076;
+}
+
+/* Project Cards in Bot */
+.crew-bot-project-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.crew-bot-project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.crew-bot-project-info strong {
+  font-size: 12px;
+  color: #f5f8f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crew-bot-project-info small {
+  font-size: 10px;
+  color: #8b9991;
+}
+
+.crew-bot-stage-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  background: rgba(255, 51, 75, 0.15);
+  border: 1px solid rgba(255, 51, 75, 0.4);
+  color: #ff8090;
+}
+
+/* Health status list in Bot */
+.crew-bot-health-list {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.crew-bot-health-item {
+  padding: 8px 10px;
+  background: rgba(0, 240, 118, 0.04);
+  border: 1px solid rgba(0, 240, 118, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #e6eee9;
+}
+
+.crew-bot-health-item.red {
+  background: rgba(255, 51, 75, 0.05);
+  border-color: rgba(255, 51, 75, 0.3);
+  color: #ff99a8;
+}
+
+.crew-bot-health-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00f076;
+  box-shadow: 0 0 6px #00f076;
+}
+
+.crew-bot-health-dot.red {
+  background: #ff334b;
+  box-shadow: 0 0 6px #ff334b;
+}
+
+/* Beat Breakdown List */
+.crew-bot-beat-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crew-bot-beat {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid #00f076;
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.crew-bot-beat-time {
+  color: #ff334b;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.crew-bot-beat-desc {
+  color: #c9d6ce;
+}
+
+@media (max-width: 600px) {
+  .crew-bot-window {
+    right: 12px;
+    bottom: 74px;
+    width: calc(100vw - 24px);
+    height: 520px;
+  }
+  .crew-bot-trigger {
+    bottom: 74px;
+    right: 16px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}

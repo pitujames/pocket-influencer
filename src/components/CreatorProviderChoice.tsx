@@ -1,0 +1,6 @@
+"use client";
+import Link from "next/link";
+import {assistantSetupHref,type CreatorProvider} from "@/domain/assistant-setup";
+export function CreatorProviderChoice({selected,onChoose,apiConfigured,returnTo,disabled=false,onBeforeSetup}:{selected:CreatorProvider;onChoose:(provider:CreatorProvider)=>void;apiConfigured:boolean;returnTo:string;disabled?:boolean;preview?:boolean;onBeforeSetup?:()=>void}){
+ return <section className="creator-provider-first" aria-labelledby="provider-heading"><div><span className="eyebrow">CHOOSE HOW TO CREATE</span><h2 id="provider-heading">Create with</h2></div><div className="creator-provider-grid" role="group" aria-label="Choose your assistant">{([['meta_ai','Meta AI'],['gemini','Gemini'],['api','My API']] as const).map(([id,name])=><button type="button" key={id} disabled={disabled||id!=="api"} aria-pressed={selected===id} onClick={()=>onChoose(id)}><strong>{name}</strong><small>{id==="api"?apiConfigured?"Configuration saved":"Needs setup":"Work in progress"}</small></button>)}</div><div className="creator-provider-help"><p>Meta AI and Gemini launching is paused while the connection is improved. Existing saved answers remain available.</p><Link onClick={onBeforeSetup} href={assistantSetupHref("api",returnTo)}>API setup guide →</Link></div></section>;
+}

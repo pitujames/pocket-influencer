@@ -1,0 +1,3 @@
+import {canAutoReply} from "./auto-reply";
+/** Private suggestions only. A result never authorizes a public send. */
+export function companionReplySuggestions(text:string,comments:Array<{id:string;body:string;replied:boolean}>){const matches=[...text.matchAll(/^###\s+([0-9a-f-]{36})\s*$/gim)],seen=new Set<string>();return matches.flatMap((match,index)=>{const id=match[1],comment=comments.find(item=>item.id===id&&!item.replied);if(!comment||seen.has(id))return[];seen.add(id);const reply=text.slice(match.index!+match[0].length,matches[index+1]?.index??text.length).split(/^##\s+/m)[0].trim();if(!canAutoReply(comment.body,{category:"simple_appreciation",confidence:1,reply}))return[];return[{id,reply}];});}

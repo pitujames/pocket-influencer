@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "requestId": "b6da92b1-84a0-4cfb-9f6c-f62a8aa9a7e1",
+  "task": "inspect",
+  "channelName": "TASTE & DARE",
+  "projectId": "0033f82e-af7f-4019-b427-243481b7e982",
+  "platforms": ["instagram"],
+  "instructions": "Read the existing sushi teaser publication and saved reply settings. Do not post or change anything.",
+  "timezone": "Asia/Kolkata",
+  "autoReplies": { "enabled": false }
+}

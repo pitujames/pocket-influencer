@@ -1,0 +1,15 @@
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {expect,it,vi} from "vitest";
+vi.mock("next/navigation",()=>({useRouter:()=>({push:vi.fn(),refresh:vi.fn()})}));
+vi.mock("@/app/actions/creator-plan",()=>({approveCreatorPlanAction:vi.fn()}));
+import {HookShowdown} from "@/components/HookShowdown";
+import {CreatorPlanWorkspace} from "@/components/CreatorPlanWorkspace";
+import {CreatorEditGuide} from "@/components/CreatorEditGuide";
+import {hookCandidates} from "@/domain/hook-showdown";
+import {creatorPlanFromAnswer} from "@/domain/creator-plan";
+import {showdownAnswer,showdownFixture,fullPlanAnswer} from "@/app/dev-preview/workspace-ui/showdown-fixture";
+it("compares actual openings and frames without an invented performance score",()=>{const html=renderToStaticMarkup(createElement(HookShowdown,{candidates:hookCandidates(showdownAnswer),input:showdownFixture.initial.input,selected:null,onSelect:vi.fn()}));expect(html).toContain("Compare in 2 rounds");expect(html).toContain("Tradeoff");expect(html).toContain("audience performance is untested");expect(html.match(/Choose this hook/g)).toHaveLength(3);expect(html).not.toContain("Viral score");});
+it("sends a hook outline to full planning rather than approving an incomplete shooting plan",()=>{const payload=creatorPlanFromAnswer(showdownFixture.initial,showdownAnswer);const html=renderToStaticMarkup(createElement(CreatorPlanWorkspace,{projectId:"fictional",plan:{id:"draft",revision:1,approved:false,payload},preview:true}));expect(html).toContain("Build my full plan");expect(html).not.toContain("Save plan &amp; continue");expect(html).toContain("task=plan&amp;project=fictional");});
+it("makes the complete plan readable with story, shoot and release tabs and optional editing",()=>{const payload=creatorPlanFromAnswer({...showdownFixture.initial,input:{...showdownFixture.initial.input,task:"plan"}},fullPlanAnswer);const html=renderToStaticMarkup(createElement(CreatorPlanWorkspace,{projectId:"fictional",plan:{id:"draft",revision:1,approved:false,payload},preview:true}));for(const label of ["Opening &amp; story","Shoot &amp; edit","Release &amp; checks","Earned payoff","Why they keep watching","0–3s"])expect(html).toContain(label);expect(html).toContain("Saving is disabled");});
+it("carries the approved promise into the edit guide without pretending to inspect footage",()=>{const payload=creatorPlanFromAnswer({...showdownFixture.initial,input:{...showdownFixture.initial.input,task:"plan"}},fullPlanAnswer);const html=renderToStaticMarkup(createElement(CreatorEditGuide,{projectId:"fictional",plan:payload}));expect(html).toContain(payload.hook);expect(html).toContain("speech");expect(html).toContain("has not inspected the uploaded footage");});

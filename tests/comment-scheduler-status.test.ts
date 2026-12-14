@@ -1,0 +1,12 @@
+import {beforeEach,afterEach,expect,it,vi} from "vitest";
+const state=vi.hoisted(()=>({rows:[] as any[]}));
+vi.mock("server-only",()=>({}));
+vi.mock("@/lib/current-user",()=>({currentUser:async()=>({id:"owner"})}));
+vi.mock("@/db/client",()=>({databaseConfigured:true,db:{select:()=>{const q:any={from:()=>q,innerJoin:()=>q,where:()=>q,limit:async()=>state.rows,then:(resolve:any)=>Promise.resolve(state.rows).then(resolve)};return q;}}}));
+import {schedulerAvailable,replySchedulerAvailable} from "@/automation/status";
+beforeEach(()=>{vi.stubEnv("CREATOR_AUTOMATION_MODE","comments_only");vi.stubEnv("CREATOR_AUTOMATION_PAUSED","false");vi.stubEnv("CREATOR_AUTOMATION_SECRET","synthetic-only-not-a-real-secret-1234567890");state.rows=[{id:"test-channel",channelId:"test-channel",userId:"owner",grant:{type:"comment_scheduler_access",status:"enabled",input:{channelId:"test-channel",userId:"owner"}},status:"connected",updatedAt:new Date(),output:{channelId:"test-channel",completedAt:new Date().toISOString(),scope:"comments_only"}}];});
+afterEach(()=>vi.unstubAllEnvs());
+it("a completed comment worker never unlocks scheduled publishing",async()=>{expect(await replySchedulerAvailable()).toBe(true);expect(await schedulerAvailable()).toBe(false);});
+it("an old full-worker heartbeat cannot unlock comment-only policies",async()=>{state.rows[0].output.scope="all";expect(await replySchedulerAvailable()).toBe(false);});
+it("a dispatch receipt or stale completion is not a running worker",async()=>{state.rows[0].output={acceptedAt:new Date().toISOString(),scope:"comments_only"};expect(await replySchedulerAvailable()).toBe(false);state.rows[0].output={completedAt:new Date(Date.now()-16*60_000).toISOString(),scope:"comments_only"};expect(await replySchedulerAvailable()).toBe(false);});
+it("pause and missing worker credentials fail closed",async()=>{vi.stubEnv("CREATOR_AUTOMATION_PAUSED","true");expect(await replySchedulerAvailable()).toBe(false);vi.stubEnv("CREATOR_AUTOMATION_PAUSED","false");vi.stubEnv("CREATOR_AUTOMATION_SECRET","");expect(await replySchedulerAvailable()).toBe(false);});

@@ -1,0 +1,25 @@
+import {scheduleBinding,SCHEDULE_JOB,scheduleStage} from "./scheduled-release";
+import type {PlatformPackage} from "./contracts";
+import {CONTENT_PLATFORMS} from "./platforms";
+import {peopleSchema} from "./release";
+import {validEvidenceUrl} from "./idea-selection";
+type Post={id:string;projectId:string;title:string;platform:string;status:string;scheduledFor:Date|null;publishedAt?:Date|null;externalPostId?:string|null;externalUrl?:string|null;package?:unknown};
+type Job={id:string;projectId:string|null;type:string;status:string;input:Record<string,unknown>;output:Record<string,unknown>|null;createdAt:Date;updatedAt:Date};
+export type ReleaseCalendarRow={id:string;projectId:string;title:string;platform:string;status:string;scheduledFor:string|null;jobId?:string;stage?:string;prepareAt?:string|null;readyBy?:string|null;preparedAt?:string|null;readyAt?:string|null;nativeConfirmedAt?:string|null;confirmedAt?:string|null;lastCheckedAt?:string|null;externalUrl?:string|null;attention?:boolean;history?:Array<{at:string;status:string}>;preview?:PlatformPackage|null};
+const instant=(value:unknown)=>typeof value==="string"&&Number.isFinite(Date.parse(value))?new Date(value).toISOString():null;
+function preview(value:unknown):PlatformPackage|null{if(!value||typeof value!=="object")return null;const v=value as Record<string,unknown>;if(!CONTENT_PLATFORMS.includes(v.platform as never)||typeof v.title!=="string"||typeof v.caption!=="string")return null;return {platform:v.platform as PlatformPackage["platform"],title:v.title.slice(0,1000),caption:v.caption.slice(0,6000),description:typeof v.description==="string"?v.description.slice(0,6000):undefined,hook:typeof v.hook==="string"?v.hook:"",keywords:Array.isArray(v.keywords)?v.keywords.filter((x):x is string=>typeof x==="string"):[],hashtags:Array.isArray(v.hashtags)?v.hashtags.filter((x):x is string=>typeof x==="string"):[],cta:typeof v.cta==="string"?v.cta:"",sourceArtifactId:typeof v.sourceArtifactId==="string"?v.sourceArtifactId:"",...(peopleSchema.safeParse(v.people).success?{people:peopleSchema.parse(v.people)}:{})};}
+export function releaseCalendar(posts:Post[],jobs:Job[],owner:{userId:string;channelId:string},now=Date.now()):ReleaseCalendarRow[]{
+ return posts.flatMap(post=>{const job=jobs.find(j=>{const b=scheduleBinding.safeParse(j.input);return j.type===SCHEDULE_JOB&&j.projectId===post.projectId&&b.success&&b.data.userId===owner.userId&&b.data.channelId===owner.channelId&&b.data.publicationId===post.id&&b.data.platform===post.platform;});
+  if(!job&&!post.status.startsWith("scheduled"))return[];
+  const binding=job?scheduleBinding.parse(job.input):null,output=job?.output;
+  const rawReceipt=output?.receipt;const receipt=rawReceipt&&typeof rawReceipt==="object"?rawReceipt as Record<string,unknown>:null;
+  const recorded=(value:unknown)=>{const at=instant(value);return at&&Date.parse(at)<=now+10_000?at:null;};
+  const confirmedAt=job?.status==="published"&&post.status==="published"&&Boolean(post.externalPostId)&&receipt?.id===post.externalPostId?recorded(output?.confirmedAt):null;
+  const history=Array.isArray(output?.history)?output.history.flatMap(x=>{if(!x||typeof x!=="object")return[];const v=x as Record<string,unknown>,at=instant(v.at);return at&&typeof v.status==="string"&&/^[a-z_]{1,40}$/.test(v.status)?[{at,status:v.status}]:[];}).slice(-12):[];
+  const scheduledFor=binding?.publishAt??post.scheduledFor?.toISOString()??null;
+  const attention=Boolean(job&&["needs_review","failed","missed"].includes(job.status)||scheduledFor&&Date.parse(scheduledFor)<now-120_000&&!confirmedAt&&job?.status!=="cancelled");
+  const rawUrl=post.externalUrl;const externalUrl=rawUrl&&validEvidenceUrl(rawUrl)?rawUrl:null;
+  return [{id:post.id,projectId:post.projectId,title:post.title,platform:post.platform,status:post.status,scheduledFor,jobId:job?.id,stage:job?job.status:undefined,prepareAt:binding?.prepareAt,readyBy:binding?.readyBy,preparedAt:receipt?recorded(output?.preparedAt):null,readyAt:receipt?recorded(output?.readyAt):null,nativeConfirmedAt:receipt?.kind==="native"?recorded(output?.nativeConfirmedAt):null,confirmedAt,lastCheckedAt:instant(output?.lastCheckedAt),externalUrl,attention,history,preview:preview(post.package)}];
+ }).sort((a,b)=>(a.confirmedAt?1:0)-(b.confirmedAt?1:0)||Date.parse(a.scheduledFor??"")-Date.parse(b.scheduledFor??""));
+}
+export function releaseCalendarLabel(row:ReleaseCalendarRow){if(row.confirmedAt)return "Published · provider confirmed";if(row.stage==="published")return "Public delivery record · confirmation needs review";if(row.stage==="native_scheduled")return row.nativeConfirmedAt?"Provider schedule confirmed":"Upload accepted · schedule verification pending";return row.stage?scheduleStage(row.stage):({scheduled:"Saved schedule · confirmation details unavailable",scheduled_pending:"Saved · awaiting preparation",scheduled_processing:"Platform processing",scheduled_ready:"Ready · waiting for release",scheduled_native_pending:"Provider confirmation pending"} as Record<string,string>)[row.status]??row.status;}

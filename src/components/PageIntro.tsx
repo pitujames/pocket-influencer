@@ -1,0 +1,1 @@
+export function PageIntro({eyebrow,title,body,action}:{eyebrow:string;title:string;body:string;action?:React.ReactNode}){return <header className="page-intro"><div className="page-intro-copy"><div className="eyebrow">{eyebrow}</div><h1 className="title">{title}</h1><p className="muted">{body}</p></div>{action&&<div className="page-intro-action">{action}</div>}</header>}

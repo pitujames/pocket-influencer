@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "toolPermission": "request-review",
+  "artifactReviewPolicy": "asks-for-review",
+  "allowNonWorkspaceAccess": false,
+  "enableTerminalSandbox": true,
+  "useG1Credits": false,
+  "permissions": {
+    "allow": [
+      "mcp(creatorcrew-personal/creatorcrew_connection_help)",
+      "mcp(creatorcrew-personal/creatorcrew_status)",
+      "mcp(creatorcrew-personal/creatorcrew_context)",
+      "mcp(creatorcrew-personal/creatorcrew_contract)"
+    ],
+    "deny": [
+      "read_file(*)",
+      "write_file(*)",
+      "command(*)",
+      "read_url(*)",
+      "execute_url(*)"
+    ]
+  }
+}

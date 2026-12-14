@@ -1,0 +1,23 @@
+export const COMPANION_VERSION:string;
+export const CREATOR_ORIGIN:string;
+export const GEMINI_ORIGIN:string;
+export const ASSISTANT_URLS:Readonly<Record<"gemini"|"meta_ai",string>>;
+export function assistantForURL(value:string):"gemini"|"meta_ai"|null;
+export const BRIDGE_ID:string;
+export const IMPORT_EVENT:string;
+export const RECEIPT_EVENT:string;
+export const REQUEST_EVENT:string;
+export const RESPONSE_EVENT:string;
+export const MAX_ANSWER:number;
+export type CompanionPacket={protocol:1;app:"creatorcrew-companion";draftId:string;channelId:string;channelName:string;title:string;task:string;projectId?:string;version:number;nonce:string;destination:"pro"|"review";assistant?:"gemini"|"meta_ai";prompt:string;returnUrl:string;preview?:boolean;savedHashes:{pro:string;api:string;review:string};handoff?:{projectId:string;artifactId:string;source:"pro"|"api"}};
+export type CompanionTransfer={protocol:1;requestId:string;draftId:string;channelId:string;nonce:string;version:number;destination:"pro"|"review";assistant?:"gemini"|"meta_ai";answer:string};
+export function isCreatorURL(value:string):boolean;
+export function isGeminiURL(value:string):boolean;
+export function answerError(value:unknown,destination?:string):string|null;
+export function packetError(value:unknown,options?:{allowPreview?:boolean}):string|null;
+export function transferError(value:unknown,packet:CompanionPacket|null):string|null;
+export function textDigest(value:string):Promise<string>;
+export function matchingStatus(packet:CompanionPacket,binding:CompanionPacket,pending:{text:string;destination:"pro"|"review"}|null):Promise<{status:string;message:string}>;
+export function webRequestError(message:unknown,sender:unknown,ownId:string):string|null;
+
+export function taskURL(task:string,packet?:CompanionPacket|null):string;

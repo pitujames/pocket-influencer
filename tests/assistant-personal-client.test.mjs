@@ -1,0 +1,12 @@
+import {describe,it,expect} from "vitest";
+import {readFile} from "node:fs/promises";
+import {CREATORCREW_HOST_TOOLS,personalClientEnvironment,validatePersonalArguments,validatePersonalSettings} from "../assistant-client/antigravity-config.mjs";
+const settings=JSON.parse(await readFile(new URL("../assistant-client/native-antigravity-settings.json",import.meta.url),"utf8"));
+describe("personal Pro client safety",()=>{
+  it("uses only personal sign-in with explicit no-overage and draft-only MCP tools",()=>{expect(validatePersonalSettings(settings)).toBe(true);expect(settings.model).toBeUndefined();expect(settings.modelProvider).toBeUndefined();expect(CREATORCREW_HOST_TOOLS.some(name=>/publish|send|sync|generate/.test(name))).toBe(false);});
+  it("removes API keys, paid cloud auth, endpoint overrides and legacy profile overrides from only the child environment",()=>{const source={GEMINI_API_KEY:"private",GOOGLE_API_KEY:"private",GOOGLE_APPLICATION_CREDENTIALS:"private",AGY_ADC_AUTH:"true",GOOGLE_GEMINI_BASE_URL:"https://evil.invalid",GEMINI_CLI_HOME:"legacy",PATH:"keep",USERPROFILE:"keep"};expect(personalClientEnvironment(source)).toEqual({PATH:"keep",USERPROFILE:"keep"});expect(source.GEMINI_API_KEY).toBe("private");});
+  it.each([{...settings,useG1Credits:true},{...settings,useG1Credits:"false"},{...settings,modelProvider:"gemini"},{...settings,gcp:{projectId:"paid"}},{...settings,allowNonWorkspaceAccess:true},{...settings,toolPermission:"always-proceed"},{...settings,agentMode:"auto"},{...settings,permissions:{deny:[]}}])("fails closed on unsafe or incomplete settings",value=>{expect(()=>validatePersonalSettings(value)).toThrow();});
+  it("accepts the pinned vendor's normalized missing credit key as its documented false default",()=>{const normalized={...settings};delete normalized.useG1Credits;expect(validatePersonalSettings(normalized)).toBe(true);});
+  it.each([["--dangerously-skip-permissions"],["--dangerously-skip-permissions=true"],["--remote-control"],["--add-dir","C:/Users"],["--mode","auto"],["--mode=accept-edits"]])("rejects broad bypass arguments %s",(...args)=>{expect(()=>validatePersonalArguments(args)).toThrow();});
+  it("allows normal status and a session-only model choice without writing a fixed model",()=>{expect(()=>validatePersonalArguments(["models"])).not.toThrow();expect(()=>validatePersonalArguments(["--model","User selected model","-p","Private task"])).not.toThrow();expect(settings.model).toBeUndefined();});
+});

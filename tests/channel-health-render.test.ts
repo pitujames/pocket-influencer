@@ -1,0 +1,11 @@
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {expect,it,vi} from "vitest";
+vi.mock("next/navigation",()=>({useRouter:()=>({push:vi.fn(),refresh:vi.fn()})}));
+vi.mock("@/app/actions/channel-intelligence",()=>({refreshChannelAnalyticsAction:vi.fn()}));
+import {ChannelHealthDashboard} from "@/components/ChannelHealthDashboard";
+import {CreatorProviderChoice} from "@/components/CreatorProviderChoice";
+import {ProviderSetupGuide} from "@/components/ProviderSetupGuide";
+import {channelHealthFixture} from "@/app/dev-preview/workspace-ui/channel-health-fixture";
+it("shows video growth, actual metrics and next release rather than runtime diagnostics",()=>{const html=renderToStaticMarkup(createElement(ChannelHealthDashboard,{data:channelHealthFixture,preview:true}));for(const text of ["RECENT VIDEO REACH","LAST POST IN CREATORCREW","NEXT SCHEDULED POST","Connected to CreatorCrew","Avg watch","Why did it do better or worse?","What the data shows","Possible explanation","health-good","health-bad"])expect(html).toContain(text);for(const text of ["Server runtime","Node v","webhook","OAuth","October runtime"])expect(html).not.toContain(text);});
+it("does not disguise incomplete AI integration as a working or setup-ready connection",()=>{const html=renderToStaticMarkup(createElement(CreatorProviderChoice,{selected:"gemini",onChoose:vi.fn(),apiConfigured:true,returnTo:"/settings/assistant"}));expect(html.match(/disabled=""/g)).toHaveLength(2);expect(html).toContain("Work in progress");expect(html).not.toContain("Companion available");expect(html).toContain("Configuration saved");const guide=renderToStaticMarkup(createElement(ProviderSetupGuide,{provider:"meta_ai",returnTo:"/settings/assistant",api:null,version:"1.3.0"}));expect(guide).toContain("Launch and setup are paused");expect(guide).not.toContain("Download Companion");expect(guide).not.toContain("https://www.meta.ai");});

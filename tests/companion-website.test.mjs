@@ -1,0 +1,58 @@
+import {afterEach,beforeEach,expect,it,vi} from "vitest";
+import {readFile} from "node:fs/promises";
+import {runInNewContext} from "node:vm";
+import {askCompanion} from "../src/domain/companion-client.ts";
+import {CREATOR_ORIGIN,webRequestError,transferError,textDigest} from "../browser-extension/protocol.mjs";
+let api,page,packet,memory,backgroundListener,contentListener,sender,panelSender,pageLocation,assistantNavigator,copied;
+const id="00000000-0000-4000-8000-000000000001",channel="00000000-0000-4000-8000-000000000002",nonce="00000000-0000-4000-8000-000000000003",answer="A fictional complete answer with a specific opening, practical phone shot and an honest payoff, prepared offline without any model.";
+beforeEach(async()=>{
+ vi.resetModules();memory={};const empty=await textDigest("");packet={protocol:1,app:"creatorcrew-companion",draftId:id,channelId:channel,nonce,version:1,destination:"pro",channelName:"Fictional channel",title:"Fictional connected brief",task:"hooks",prompt:"The prepared saved brief. Generate an honest hook, first shot and story using only supplied facts.",returnUrl:`${CREATOR_ORIGIN}/settings/assistant?draft=${id}`,savedHashes:{pro:empty,api:empty,review:empty}};
+ const tab={id:31,windowId:9,url:`${CREATOR_ORIGIN}/settings/assistant`};sender={id:"test-extension",frameId:0,url:tab.url,tab};panelSender={id:"test-extension",url:"chrome-extension://test-extension/panel.html"};
+ api={runtime:{id:"test-extension",getURL:file=>`chrome-extension://test-extension/${file}`,onInstalled:{addListener:vi.fn()},onMessage:{addListener:fn=>{backgroundListener=fn;}}},contextMenus:{removeAll:vi.fn(),create:vi.fn(),onClicked:{addListener:vi.fn()}},action:{onClicked:{addListener:vi.fn()},setBadgeText:vi.fn()},sidePanel:{open:vi.fn(async()=>{})},storage:{session:{get:async key=>({[key]:memory[key]}),set:async value=>Object.assign(memory,structuredClone(value)),remove:async key=>{delete memory[key];}}},tabs:{get:async()=>tab,update:vi.fn(async()=>tab),create:vi.fn(),sendMessage:vi.fn(async(_id,message)=>new Promise(resolve=>contentListener(message,{id:api.runtime.id},resolve)))},scripting:{executeScript:vi.fn(()=>{throw new Error("New website connection must not use legacy tab injection");})}};
+ vi.stubGlobal("chrome",api);await import("../browser-extension/background.mjs");
+ page=new EventTarget();page.top=page;vi.stubGlobal("window",page);
+ const runtime={id:api.runtime.id,onMessage:{addListener:fn=>{contentListener=fn;}},sendMessage:(message,callback)=>backgroundListener(message,sender,callback)};
+ copied=[];assistantNavigator={userActivation:{isActive:true},clipboard:{writeText:vi.fn(async text=>{copied.push(text);})}};pageLocation={origin:CREATOR_ORIGIN,pathname:"/settings/assistant"};const source=await readFile("browser-extension/website.js","utf8");runInNewContext(source,{window:page,location:pageLocation,document:{getElementById:()=>({value:JSON.stringify(packet)})},chrome:{runtime},navigator:assistantNavigator,CustomEvent,setTimeout,clearTimeout});
+});
+afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();});
+const panel=command=>new Promise(resolve=>backgroundListener({command},panelSender,resolve));
+it("detects the real helper without reading any brief or starting anything, then connects exactly one explicit saved brief",async()=>{
+ expect(await askCompanion("presence")).toEqual({ok:true,requestId:expect.any(String),command:"presence",value:{version:"1.3.0",websiteBridge:true,assistants:["gemini","meta_ai"],oneClickLaunch:true}});expect(memory.creatorcrewCompanion).toBeUndefined();
+ expect((await askCompanion("connect",packet)).value).toMatchObject({connected:true,draftId:id,nonce});
+ expect(memory.creatorcrewCompanion.binding).toMatchObject({tabId:31,transport:"content",packet});expect(api.scripting.executeScript).not.toHaveBeenCalled();expect(api.tabs.create).not.toHaveBeenCalled();expect(api.sidePanel.open).not.toHaveBeenCalled();
+});
+it("carries selected text through the installed helper protocol and requires actual matching preview acknowledgement",async()=>{
+ await askCompanion("connect",packet);
+ // Actual context-menu capture callback is registered by the background; set held text via its controller's public listener path.
+ const {createCompanionController}=await import("../browser-extension/controller.mjs");const controller=createCompanionController(api);await controller.capture(answer,"https://gemini.google.com/app");
+ page.addEventListener("creatorcrew:companion-import",event=>{const value=JSON.parse(event.detail);expect(transferError(value,packet)).toBeNull();page.dispatchEvent(new CustomEvent("creatorcrew:companion-receipt",{detail:JSON.stringify({requestId:value.requestId,draftId:value.draftId,status:"preview_ready"})}));});
+ expect((await panel("import")).value.receipt.status).toBe("preview_ready");expect(memory.creatorcrewCompanion.pending.text).toBe(answer);expect((await panel("status")).value.savedStatus).toBe("not_saved");
+ packet={...packet,version:2,savedHashes:{...packet.savedHashes,pro:await textDigest(answer)}};expect((await panel("status")).value.savedStatus).toBe("saved");expect(api.scripting.executeScript).not.toHaveBeenCalled();
+});
+it("rejects wrong origins, frames, sibling pages, dangerous commands and malformed packets before changing the binding",async()=>{
+ for(const changed of [{...sender,url:"https://evil.example.test/settings/assistant"},{...sender,frameId:2},{...sender,id:"another-extension"},{...sender,url:`${CREATOR_ORIGIN}/settings/assistant/advanced`}])expect(webRequestError({type:"creatorcrew-web",requestId:crypto.randomUUID(),command:"connect",packet},changed,api.runtime.id)).toContain("top-level");
+ expect(webRequestError({type:"creatorcrew-web",requestId:crypto.randomUUID(),command:"clear"},sender,api.runtime.id)).toContain("Unknown");
+ const rejected=await askCompanion("connect",{...packet,returnUrl:"https://evil.example.test"});expect(rejected.ok).toBe(false);expect(memory.creatorcrewCompanion).toBeUndefined();
+});
+it("will not switch a held answer into another project's connection",async()=>{
+ await askCompanion("connect",packet);const {createCompanionController}=await import("../browser-extension/controller.mjs");await createCompanionController(api).capture(answer,"https://gemini.google.com/app");
+ const newId="00000000-0000-4000-8000-000000000004";const result=await askCompanion("connect",{...packet,draftId:newId,returnUrl:`${CREATOR_ORIGIN}/settings/assistant?draft=${newId}`});expect(result.ok).toBe(false);expect(result.error).toContain("previous brief");expect(memory.creatorcrewCompanion.binding.packet.draftId).toBe(id);
+});
+it("reports a missing helper honestly instead of reporting an installed or connected extension",async()=>{
+ vi.useFakeTimers();vi.stubGlobal("window",new EventTarget());const waiting=askCompanion("presence");await vi.advanceTimersByTimeAsync(1501);expect(await waiting).toMatchObject({ok:false,error:expect.stringContaining("not detected")});expect(memory.creatorcrewCompanion).toBeUndefined();
+});
+it("handles app navigation without a reload while refusing requests on other CreatorCrew pages",async()=>{
+ vi.useFakeTimers();pageLocation.pathname="/engage";const absent=askCompanion("presence");await vi.advanceTimersByTimeAsync(1501);expect((await absent).ok).toBe(false);expect(memory.creatorcrewCompanion).toBeUndefined();
+ pageLocation.pathname="/settings/assistant";expect((await askCompanion("presence")).value.websiteBridge).toBe(true);expect((await askCompanion("connect",packet)).value.connected).toBe(true);
+ pageLocation.pathname="/projects";const denied=askCompanion("connect",packet);await vi.advanceTimersByTimeAsync(7001);expect((await denied).ok).toBe(false);
+});
+
+it("one user action connects, copies exactly the saved task and opens only the bound assistant",async()=>{packet={...packet,assistant:"meta_ai"};const opening=await askCompanion("open");expect(opening.value.launchToken).toBeTruthy();expect((await askCompanion("connect",packet)).ok).toBe(true);const launched=await askCompanion("launch",packet,opening.value.launchToken);expect(launched).toMatchObject({ok:true,value:{opened:true,copied:true}});expect(copied).toEqual([packet.prompt]);expect(api.tabs.create).toHaveBeenCalledExactlyOnceWith({url:"https://www.meta.ai/"});expect((await askCompanion("launch",packet,opening.value.launchToken)).ok).toBe(false);expect(api.tabs.create).toHaveBeenCalledOnce();});
+it("a website cannot launch without a fresh user gesture or reuse another tab's ticket",async()=>{assistantNavigator.userActivation.isActive=false;expect((await askCompanion("open")).ok).toBe(false);expect(api.sidePanel.open).not.toHaveBeenCalled();expect((await askCompanion("launch",packet,crypto.randomUUID())).ok).toBe(false);expect(copied).toEqual([]);expect(api.tabs.create).not.toHaveBeenCalled();});
+it("expired and wrong tickets cannot copy text or open a provider",async()=>{const open=await askCompanion("open");await askCompanion("connect",packet);vi.useFakeTimers();await vi.advanceTimersByTimeAsync(60001);expect((await askCompanion("launch",packet,open.value.launchToken)).ok).toBe(false);expect(copied).toEqual([]);expect(api.tabs.create).not.toHaveBeenCalled();});
+it("clipboard failure keeps the saved task and never claims the assistant opened",async()=>{const open=await askCompanion("open");await askCompanion("connect",packet);assistantNavigator.clipboard.writeText.mockRejectedValue(new Error("Synthetic clipboard denial"));const result=await askCompanion("launch",packet,open.value.launchToken);expect(result.ok).toBe(false);expect(result.error).toContain("Copy & open");expect(api.tabs.create).not.toHaveBeenCalled();expect(memory.creatorcrewCompanion.binding.packet.draftId).toBe(id);});
+
+it("a launch ticket cannot be used by a different CreatorCrew tab",async()=>{const open=await askCompanion("open");await askCompanion("connect",packet);sender={...sender,tab:{...sender.tab,id:32}};expect((await askCompanion("launch",packet,open.value.launchToken)).ok).toBe(false);expect(copied).toEqual([]);expect(api.tabs.create).not.toHaveBeenCalled();});
+it("the explicit answer context menu returns selected text for review without saving it",async()=>{await askCompanion("connect",packet);page.addEventListener("creatorcrew:companion-import",event=>{const value=JSON.parse(event.detail);page.dispatchEvent(new CustomEvent("creatorcrew:companion-receipt",{detail:JSON.stringify({requestId:value.requestId,draftId:value.draftId,status:"preview_ready"})}));});const clicked=api.contextMenus.onClicked.addListener.mock.calls[0][0];clicked({menuItemId:"creatorcrew-selected-answer",selectionText:answer},{windowId:9,url:"https://gemini.google.com/app"});await vi.waitFor(()=>expect(memory.creatorcrewCompanion.receipt?.status).toBe("preview_ready"));expect(memory.creatorcrewCompanion.pending.text).toBe(answer);expect((await panel("status")).value.savedStatus).toBe("not_saved");});
+
+it("website save acknowledgement releases only this tab's saved matching answer, with no delivery",async()=>{await askCompanion("connect",packet);const{createCompanionController}=await import("../browser-extension/controller.mjs");await createCompanionController(api).capture(answer,"https://gemini.google.com/app");expect((await askCompanion("complete",{...packet,version:2})).value.completed).toBe(false);packet={...packet,version:2,savedHashes:{...packet.savedHashes,pro:await textDigest(answer)}};expect((await askCompanion("complete",packet)).value.completed).toBe(true);expect(memory.creatorcrewCompanion.pending).toBeNull();expect(api.tabs.create).not.toHaveBeenCalled();expect(api.scripting.executeScript).not.toHaveBeenCalled();});

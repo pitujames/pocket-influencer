@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="content hub-loading" aria-busy="true" aria-label="Loading your workspace"><span className="hub-kicker">YOUR CREATOR TEAM</span><h1>Opening your workspace…</h1><p>Preparing your saved projects and status.</p><div/><div/><div/></main>;}

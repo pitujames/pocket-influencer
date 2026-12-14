@@ -1,0 +1,19 @@
+import {describe,expect,it,vi} from "vitest";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import type {loadChannelIntelligence} from "@/data/channel-intelligence";
+import {analyticsPlatforms,postingTimeEvidence,type DNAResearch} from "@/domain/channel-intelligence";
+vi.mock("next/navigation",()=>({useRouter:()=>({refresh:vi.fn()})}));
+vi.mock("@/app/actions/channel-intelligence",()=>({refreshChannelAnalyticsAction:vi.fn(),refreshDNAResearchAction:vi.fn()}));
+import {ChannelAnalytics} from "@/components/ChannelAnalytics";
+import {DNAResearchFeed,DNAResearchButton} from "@/components/DNAResearchFeed";
+type Data=NonNullable<Awaited<ReturnType<typeof loadChannelIntelligence>>>;
+const channel={id:"00000000-0000-4000-8000-000000000001",name:"Example",niche:"Local food",audience:"Local viewers",languages:["Hinglish"],regions:["Thane"],updatedAt:"2026-10-28T06:00:00Z"};
+const data:Data={channel,timezone:"Asia/Kolkata",timezoneNotice:"Times shown in Asia/Kolkata.",refreshProjects:[],agentRules:"No invented data",platforms:analyticsPlatforms.map(platform=>({platform,connection:"connected",publishedPosts:0,importedVideos:0,selectedVideo:null,accountTotals:{status:"not_imported",reason:"Native account report not imported."},lastCapturedAt:null,freshness:"missing",availableMetrics:[],lastCheck:null,latestMetrics:platform==="youtube"?{views:0}:{},lastMetricProject:null,advanced:platform==="youtube"?"permission_missing":null,timing:postingTimeEvidence([],platform,"Asia/Kolkata"),nativeUrl:"https://example.test/native",latestProject:null}))};
+const research:DNAResearch={channelId:channel.id,dnaUpdatedAt:channel.updatedAt,capturedAt:channel.updatedAt,queries:["food Thane"],videos:[{id:"AAAAAAAAAAA",creatorId:`UC${"a".repeat(22)}`,creator:"Fictional",title:"Illustrative title only",publishedAt:"2026-10-20T00:00:00Z",capturedAt:channel.updatedAt,views:null,followers:null,durationSeconds:50,query:"food Thane"}],comparisons:[],warnings:[]};
+describe("channel intelligence user-facing truth",()=>{
+  it("shows all four platforms, DNA, missing-data states and native report limitations",()=>{const html=renderToStaticMarkup(createElement(ChannelAnalytics,{data}));for(const text of ["YouTube","Instagram","Facebook","Threads","Local food","Local viewers","Find a posting window worth testing","Not enough comparable data","Unavailable"])expect(html).toContain(text);expect(html).toContain("Native audience-active hours are not imported");expect(html).not.toContain("7:30");expect(html).toContain("No model API, paid fallback");});
+  it("previews do not enable sync/research provider actions",()=>{const html=renderToStaticMarkup(createElement(DNAResearchButton,{channelId:channel.id,preview:true}));expect(html).toContain("disabled");expect(html).toContain("existing allowance only");});
+  it("renders genuine source links as candidates without inventing watched footage or outlier baselines",()=>{const html=renderToStaticMarkup(createElement(DNAResearchFeed,{snapshot:{research,dnaChanged:false,stale:false,status:"completed",error:null,attemptedAt:channel.updatedAt},mode:"outlier",platform:"all",query:""}));expect(html).toContain("https://www.youtube.com/watch?v=AAAAAAAAAAA");expect(html).toContain("Candidate · comparison not established");expect(html).toContain("footage");expect(html).toContain("Creator size unavailable");expect(html).not.toContain("Guaranteed");});
+  it("does not present old-DNA or old captures as fresh current recommendations",()=>{const html=renderToStaticMarkup(createElement(DNAResearchFeed,{snapshot:{research,dnaChanged:true,stale:true,status:"completed",error:null,attemptedAt:channel.updatedAt},mode:"recent",platform:"all",query:""}));expect(html).toContain("earlier-DNA references, not current recommendations");});
+});
