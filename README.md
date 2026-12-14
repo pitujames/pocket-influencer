@@ -52,5 +52,5 @@ npm run dev
 
 **Prathmesh Joshi**
 - **GitHub:** [@prathmeshjoshi-0](https://github.com/prathmeshjoshi-0)
-- **LinkedIn:** [Prathmesh Joshi](https://www.linkedin.com/in/prathmesh-joshi-data/)
+- **LinkedIn:** [Prathmesh Joshi](https://www.linkedin.com/in/prathmesh-joshi-09524443a/)
 - **Live Demo:** [pocketinfluencer.vercel.app](https://pocketinfluencer.vercel.app)
